@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import { sanityClient } from 'sanity:client';
+import { pageQuery } from '../lib/sanity.queries';
+import type { SanityPage } from '../lib/types';
+
+const page: SanityPage = await sanityClient.fetch(pageQuery, { slug: 'prevention' });
+
+const publics = [
+  {
+    label: 'Entreprises & équipes',
+    desc: 'Améliorer le bien-être au travail par des ateliers nutrition pratiques et accessibles, adaptés aux contraintes du quotidien professionnel.',
+    services: [
+      "Ateliers collectifs thématiques (idées reçues, manger avec un petit budget, réduire sa consommation de viande…)",
+      "Animation collective nutrition sur mesure",
+      "Consultations individuelles pour les membres de l'équipe",
+    ],
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>`,
+    color: 'vert',
+  },
+  {
+    label: 'Collectivités',
+    desc: 'Interventions auprès des structures publiques pour éduquer différents publics à une alimentation équilibrée, accessible et plaisante.',
+    services: [
+      "Création de plans alimentaires et menus équilibrés",
+      "Éducation nutritionnelle auprès de différents publics",
+      "Ateliers pratiques animés en groupe",
+    ],
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    color: 'neutre',
+  },
+  {
+    label: 'EHPAD & établissements',
+    desc: 'Un accompagnement spécialisé pour les établissements accueillant des personnes âgées ou vulnérables, avec une attention particulière à la dénutrition.',
+    services: [
+      "Dépistage de la dénutrition auprès des résidents",
+      "Ateliers culinaires adaptés et réalisation de menus",
+      "Éducation nutritionnelle des équipes soignantes",
+    ],
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+    color: 'neutre',
+  },
+];
+
+const avantages = [
+  { texte: 'Format adapté à votre public et votre budget' },
+  { texte: 'Diététicienne diplômée et inscrite à l\'ARS' },
+  { texte: 'Approche bienveillante, sans discours culpabilisant' },
+  { texte: 'Possibilité de devis sur-mesure' },
+];
+---
+
+<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+
+  <!-- Hero -->
+  <section class="prev-hero">
+    <Container size="md">
+      <div class="prev-hero__inner">
+        <span class="eyebrow">Prévention & éducation nutritionnelle</span>
+        <h1 class="prev-hero__title">La nutrition au cœur<br />de vos actions.</h1>
+        <p class="prev-hero__body">
+          J'interviens auprès des professionnels, collectivités et établissements
+          pour sensibiliser vos équipes ou résidents à une alimentation équilibrée —
+          avec pédagogie, bienveillance et pratique.
+        </p>
+        <a href="/contact" class="btn btn--white prev-hero__cta">Me contacter pour un devis</a>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Publics -->
+  <section class="section section--sm section--white">
+    <Container>
+      <h2 class="section-heading publics__heading">À qui je m'adresse ?</h2>
+      <div class="publics__grid">
+        {publics.map((pub) => (
+          <div class:list={['card public-card', pub.color === 'vert' && 'public-card--vert']}>
+            <div class="public-card__top">
+              <div class="icon-box public-card__icon" set:html={pub.icon} />
+              <h3 class="public-card__label">{pub.label}</h3>
+              <p class="public-card__desc">{pub.desc}</p>
+            </div>
+            <ul class="public-card__services">
+              {pub.services.map((s) => (
+                <li class="public-card__service">
+                  <svg class="public-card__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Pourquoi moi -->
+  <section class="section section--sm section--pale section--bordered-y">
+    <Container size="md">
+      <div class="pourquoi__grid">
+        <div class="pourquoi__left">
+          <span class="eyebrow">Pourquoi faire appel à une diététicienne ?</span>
+          <h2 class="pourquoi__title">Un regard expert,<br />un message qui passe.</h2>
+          <p class="pourquoi__body">
+            Les actions de prévention en nutrition sont plus efficaces quand elles sont
+            portées par une professionnelle de santé formée, sans discours culpabilisant.
+            Mon objectif : que votre public reparte avec des outils concrets et applicables.
+          </p>
+          <a href="/contact" class="btn btn--primary">Discutons de votre projet</a>
+        </div>
+        <div class="pourquoi__right">
+          {avantages.map((a) => (
+            <div class="avantage">
+              <span class="avantage__dot"></span>
+              <p class="avantage__texte">{a.texte}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <p class="cta-banner__subtitle">Un projet ? Une question ?</p>
+    <h2 class="cta-banner__title">Parlons-en.</h2>
+    <div class="cta-banner__actions">
+      <a href="/contact" class="btn btn--white">Me contacter</a>
+      <a href="/qui-suis-je" class="btn btn--ghost">En savoir plus sur mon parcours</a>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ──────────────────────────────────────────────────── */
+  .prev-hero {
+    background: linear-gradient(135deg, var(--color-vert-fonce) 0%, #2a5240 100%);
+    padding-block: var(--space-16);
+    padding-inline: var(--space-4);
+    color: white;
+  }
+
+  .prev-hero__inner { text-align: center; }
+
+  .prev-hero .eyebrow {
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  .prev-hero__title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: white;
+    line-height: var(--leading-snug);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .prev-hero__title { font-size: var(--text-4xl); }
+  }
+
+  .prev-hero__body {
+    color: rgb(255 255 255 / 0.75);
+    line-height: var(--leading-relaxed);
+    max-width: 38rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-8);
+  }
+
+  /* ── Publics ───────────────────────────────────────────────── */
+  .publics__heading {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .publics__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .publics__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .public-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+  }
+
+  .public-card--vert {
+    border-color: var(--color-vert);
+    box-shadow: 0 0 0 1px var(--color-vert);
+  }
+
+  .public-card__top { flex: 1; }
+
+  .public-card__icon {
+    margin-bottom: var(--space-4);
+  }
+
+  .public-card__label {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-2);
+  }
+
+  .public-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-5);
+  }
+
+  .public-card__services {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-bordure);
+  }
+
+  .public-card__service {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+  }
+
+  .public-card__check {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--color-vert);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── Pourquoi ──────────────────────────────────────────────── */
+  .pourquoi__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .pourquoi__grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+
+  .pourquoi__title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    line-height: var(--leading-snug);
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .pourquoi__body {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .pourquoi__right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .avantage {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-bordure);
+  }
+
+  .avantage__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-vert);
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+  }
+
+  .avantage__texte {
+    font-size: var(--text-sm);
+    color: var(--color-vert-fonce);
+    font-weight: 500;
+    line-height: var(--leading-relaxed);
+  }
+</style>

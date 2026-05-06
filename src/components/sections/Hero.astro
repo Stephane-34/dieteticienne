@@ -1,0 +1,75 @@
+---
+import Button from '../ui/Button.astro';
+import type { PageSection } from '../../lib/types';
+import { toHTML } from '@portabletext/to-html';
+
+interface Props {
+  section: PageSection;
+}
+
+const { section } = Astro.props;
+const bodyHtml = section.body && section.body.length > 0 ? toHTML(section.body as any) : '';
+---
+
+<section class="hero">
+  <div class="hero__decor" aria-hidden="true">
+    <div class="hero__decor-circle hero__decor-circle--top"></div>
+    <div class="hero__decor-circle hero__decor-circle--bottom"></div>
+  </div>
+
+  <div class="hero__inner">
+    <div class="pill hero__badge">
+      <span class="pill__dot"></span>
+      <span translate="no">Laury Dernoncourt</span>
+      <span aria-hidden="true">·</span>
+      <span>Saint-Drézéry (34)</span>
+    </div>
+
+    <h1 class="hero__title">{section.heading}</h1>
+
+    {bodyHtml && (
+      <div class="hero__body" set:html={bodyHtml} />
+    )}
+
+    {section.cta?.label && section.cta?.href && (
+      <Button href={section.cta.href} class="btn--lg">{section.cta.label}</Button>
+    )}
+
+    <p class="hero__trust">Professionnelle de santé · N° ADELI&nbsp;349505487</p>
+  </div>
+</section>
+
+<style>
+  .hero__badge { margin-bottom: var(--space-6); }
+
+  .hero__title {
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-5);
+    line-height: var(--leading-tight);
+  }
+
+  @media (min-width: 768px) {
+    .hero__title { font-size: var(--text-5xl); }
+  }
+
+  .hero__body {
+    font-size: var(--text-base);
+    color: var(--color-pierre);
+    margin-bottom: var(--space-8);
+    line-height: var(--leading-relaxed);
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .hero__body { font-size: var(--text-lg); }
+  }
+
+  .hero__trust {
+    margin-top: var(--space-6);
+    font-size: var(--text-xs);
+    color: rgb(107 117 104 / 0.7);
+  }
+</style>

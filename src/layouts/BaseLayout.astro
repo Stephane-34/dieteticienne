@@ -1,0 +1,42 @@
+---
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import SEO from '../components/layout/SEO.astro';
+import { sanityClient } from 'sanity:client';
+import { settingsQuery } from '../lib/sanity.queries';
+import type { SiteSettings } from '../lib/types';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const rawSettings = await sanityClient.fetch(settingsQuery);
+const settings: SiteSettings = rawSettings ?? {
+  phone: '07 66 10 82 70',
+  email: 'laury.diet@gmail.com',
+  address: '19 allée de la liberté, 34160 Saint-Drézéry',
+  hours: [],
+  calComLink: '',
+  formspreeId: '',
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SEO title={title} description={description} />
+  </head>
+  <body>
+    <Header settings={settings} />
+    <main class="main-content">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+  </body>
+</html>

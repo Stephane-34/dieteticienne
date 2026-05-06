@@ -1,0 +1,12 @@
+---
+import { toHTML } from '@portabletext/to-html';
+
+interface Props {
+  value: unknown[];
+}
+
+const { value } = Astro.props;
+const html = toHTML(value as any);
+---
+
+<div class="prose" set:html={html} />

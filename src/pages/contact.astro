@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import ContactForm from '../components/ui/ContactForm.astro';
+import { sanityClient } from 'sanity:client';
+import { settingsQuery } from '../lib/sanity.queries';
+import type { SiteSettings } from '../lib/types';
+
+const settings: SiteSettings = await sanityClient.fetch(settingsQuery);
+---
+
+<BaseLayout
+  title="Contact | Laury Dernoncourt — Diététicienne"
+  description="Contactez Laury Dernoncourt, diététicienne à Saint-Drézéry. Formulaire de contact, téléphone et horaires."
+>
+  <section class="section section--sm">
+    <Container size="md">
+      <h1 class="contact__title">Me contacter</h1>
+      <div class="contact__grid">
+
+        <!-- Formulaire dans une carte -->
+        <div class="card contact__form-card">
+          <h2 class="contact__heading">Envoyer un message</h2>
+          {settings?.formspreeId ? (
+            <ContactForm formspreeId={settings.formspreeId} />
+          ) : (
+            <p class="contact__unconfigured">Formulaire en cours de configuration.</p>
+          )}
+        </div>
+
+        <!-- Infos pratiques -->
+        <div class="contact__sidebar">
+
+          <div class="contact__info-block">
+            <h2 class="contact__heading">Coordonnées</h2>
+            <div class="contact__info-row">
+              <svg class="contact__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 5.55 5.55l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href={`tel:${settings?.phone?.replace(/\s/g, '')}`} class="contact__link">
+                {settings?.phone}
+              </a>
+            </div>
+            <div class="contact__info-row">
+              <svg class="contact__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <a href={`mailto:${settings?.email}`} class="contact__link">
+                {settings?.email}
+              </a>
+            </div>
+          </div>
+
+          <div class="contact__info-block">
+            <h3 class="contact__subheading">Adresse</h3>
+            <div class="contact__info-row contact__info-row--top">
+              <svg class="contact__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <p class="contact__text contact__text--pre">{settings?.address}</p>
+            </div>
+          </div>
+
+          <div class="contact__info-block">
+            <h3 class="contact__subheading">Horaires</h3>
+            <ul class="contact__hours">
+              {settings?.hours?.map((h) => (
+                <li class="contact__hours-row">
+                  {h.day
+                    ? <><span class="contact__hours-day">{h.day}</span><span class="contact__hours-time">{h.time}</span></>
+                    : <span class="contact__hours-note">{h.time}</span>
+                  }
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="contact__notice">
+            <strong class="contact__notice-title">Prise en charge</strong>
+            <p class="contact__notice-body">
+              Consultations non remboursées par la Sécurité Sociale.
+              Certaines mutuelles remboursent une partie des honoraires — renseignez-vous auprès de la vôtre.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Titre ─────────────────────────────────────────────────── */
+  .contact__title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-8);
+  }
+
+  /* ── Grille principale ─────────────────────────────────────── */
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .contact__grid { grid-template-columns: 3fr 2fr; gap: var(--space-10); }
+  }
+
+  /* ── Carte formulaire ──────────────────────────────────────── */
+  .contact__form-card {
+    padding: var(--space-8);
+  }
+
+  .contact__heading {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact__unconfigured {
+    font-size: var(--text-sm);
+    color: rgb(107 117 104 / 0.6);
+    font-style: italic;
+  }
+
+  /* ── Barre latérale infos ──────────────────────────────────── */
+  .contact__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .contact__info-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contact__subheading {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--text-xs);
+  }
+
+  .contact__info-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+  }
+
+  .contact__info-row--top { align-items: flex-start; }
+
+  .contact__info-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-vert);
+    flex-shrink: 0;
+  }
+
+  .contact__link {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    transition: color var(--transition-fast);
+  }
+  .contact__link:hover { color: var(--color-vert); }
+
+  .contact__text { font-size: var(--text-sm); color: var(--color-pierre); }
+  .contact__text--pre { white-space: pre-line; line-height: var(--leading-relaxed); }
+
+  /* ── Horaires ──────────────────────────────────────────────── */
+  .contact__hours {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .contact__hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-bordure);
+  }
+
+  .contact__hours-row:last-child { border-bottom: none; }
+
+  .contact__hours-day {
+    font-weight: 500;
+    color: var(--color-vert-fonce);
+  }
+
+  .contact__hours-time {
+    color: var(--color-pierre);
+  }
+
+  .contact__hours-note {
+    font-style: italic;
+    color: rgb(107 117 104 / 0.7);
+    font-size: var(--text-xs);
+  }
+
+  /* ── Notice mutuelle ───────────────────────────────────────── */
+  .contact__notice {
+    background-color: var(--color-vert-pale);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    border: 1px solid var(--color-bordure);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .contact__notice-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+  }
+
+  .contact__notice-body {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+  }
+</style>

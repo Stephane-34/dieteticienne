@@ -1,0 +1,116 @@
+---
+import Container from '../ui/Container.astro';
+
+const temoignages = [
+  {
+    texte: "J'ai perdu 8 kg en 4 mois sans jamais avoir l'impression de me priver. Laury m'a aidé à comprendre mes habitudes alimentaires et à les modifier progressivement. Je recommande vivement !",
+    nom: 'Laurent',
+    detail: 'Objectif perte de poids',
+  },
+  {
+    texte: "Suite à mon diagnostic de diabète de type 2, j'avais besoin d'un accompagnement sérieux. Laury m'a fourni des conseils clairs, pratiques et adaptés à mon quotidien. En quelques semaines, mes glycémies se sont nettement améliorées.",
+    nom: 'Marie-Christine',
+    detail: 'Diabète de type 2',
+  },
+  {
+    texte: "Ma fille de 3 ans refusait de manger beaucoup d'aliments. Grâce aux conseils de Laury, nous avons pu diversifier son alimentation en douceur. L'approche bienveillante et les outils concrets ont vraiment fait la différence.",
+    nom: 'Sophie',
+    detail: 'Néophobie alimentaire',
+  },
+];
+---
+
+<section class="section section--sm section--white section--border-top">
+  <Container>
+    <div class="temoignages__header">
+      <h2 class="section-heading">Ils témoignent</h2>
+      <p class="temoignages__intro">Des parcours réels, des résultats durables.</p>
+    </div>
+
+    <ul class="temoignages__grid">
+      {temoignages.map((t) => (
+        <li>
+          <figure class="card--pale temoignage">
+            <svg class="temoignage__quote" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11.3 5.4C9.3 6.3 8 8.1 8 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8zm8 0C17.3 6.3 16 8.1 16 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8z"/>
+            </svg>
+            <blockquote class="temoignage__texte">{t.texte}</blockquote>
+            <figcaption class="temoignage__auteur">
+              <p class="temoignage__nom">{t.nom}</p>
+              <p class="temoignage__detail">{t.detail}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .temoignages__header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .temoignages__intro {
+    color: var(--color-pierre);
+    font-size: var(--text-sm);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .temoignages__intro { font-size: var(--text-base); }
+  }
+
+  .temoignages__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .temoignages__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .temoignage {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    height: 100%;
+  }
+
+  .temoignage__quote {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-vert);
+    opacity: 0.6;
+    margin-bottom: var(--space-4);
+    flex-shrink: 0;
+  }
+
+  .temoignage__texte {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+    font-style: italic;
+    flex: 1;
+  }
+
+  .temoignage__auteur {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-bordure);
+  }
+
+  .temoignage__nom {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+  }
+
+  .temoignage__detail {
+    font-size: var(--text-xs);
+    color: rgb(107 117 104 / 0.7);
+  }
+</style>

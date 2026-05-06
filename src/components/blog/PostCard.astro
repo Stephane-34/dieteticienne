@@ -1,0 +1,32 @@
+---
+import type { Post } from '../../lib/types';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+---
+
+<a href={`/blog/${post.slug}`} class="post-card">
+  {post.mainImage?.asset?.url ? (
+    <div class="post-card__image-wrapper">
+      <img
+        src={post.mainImage.asset.url}
+        alt={post.mainImage.alt ?? post.title}
+        class="post-card__image"
+        loading="lazy"
+      />
+    </div>
+  ) : (
+    <div class="post-card__placeholder">
+      <svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+    </div>
+  )}
+  <div class="post-card__body">
+    <p class="post-card__title">{post.title}</p>
+    {post.excerpt && <p class="post-card__excerpt">{post.excerpt}</p>}
+  </div>
+</a>

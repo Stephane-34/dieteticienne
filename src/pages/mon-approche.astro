@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+
+const etapes = [
+  {
+    num: '01',
+    titre: 'Bilan initial',
+    texte: "On fait connaissance. On explore vos habitudes alimentaires, votre histoire avec la nourriture, votre mode de vie — sans jugement, sans grille préétablie.",
+  },
+  {
+    num: '02',
+    titre: 'Objectifs co-construits',
+    texte: "Pas d'objectif imposé. On définit ensemble ce qui est réaliste, souhaitable, et surtout compatible avec votre quotidien réel.",
+  },
+  {
+    num: '03',
+    titre: 'Accompagnement pratique',
+    texte: "Des outils concrets : organisation des repas, lecture des étiquettes, gestion des situations sociales (restos, fêtes, voyages).",
+  },
+  {
+    num: '04',
+    titre: "Vers l'autonomie",
+    texte: "L'objectif final est que vous n'ayez plus besoin de moi. Vous mangez bien naturellement, sans calcul ni privation.",
+  },
+];
+
+const principes = [
+  {
+    titre: 'Écoute des sensations',
+    texte: "Faim, rassasiement, satiété — apprendre à reconnaître et respecter ces signaux plutôt que de suivre un plan rigide.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>`,
+  },
+  {
+    titre: 'Plaisir de manger',
+    texte: "Aucun aliment n'est interdit. La restriction engendre la frustration et les compulsions. Le plaisir est une composante essentielle de la santé.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+  },
+  {
+    titre: 'Sans régimes restrictifs',
+    texte: "Les régimes fonctionnent à court terme et échouent à long terme. Mon approche vise un changement durable, ancré dans vos préférences.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
+  },
+  {
+    titre: 'Collaboration pluridisciplinaire',
+    texte: "Pour les TCA et certaines pathologies, je travaille en lien avec d'autres professionnels de santé (médecins, psychologues, ostéopathes).",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  },
+];
+---
+
+<BaseLayout
+  title="Mon approche | Laury Dernoncourt — Diététicienne"
+  description="Découvrez l'approche de Laury Dernoncourt : sans régimes restrictifs, basée sur les sensations corporelles et le plaisir de manger. Diététicienne à Saint-Drézéry (34)."
+>
+
+  <!-- Intro -->
+  <section class="section section--sm section--pale section--border-bottom">
+    <Container size="md">
+      <div class="approche-intro">
+        <span class="eyebrow">Mon approche</span>
+        <h1 class="approche-intro__title">Manger bien sans se priver.<br />Durablement.</h1>
+        <p class="approche-intro__body">
+          Je ne crois pas aux régimes. Je crois en une alimentation qui vous ressemble,
+          qui respecte vos goûts, votre rythme de vie et vos signaux corporels.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Principes -->
+  <section class="section section--sm section--white">
+    <Container>
+      <h2 class="section-heading principes__heading">Ce en quoi je crois</h2>
+      <div class="principes__grid">
+        {principes.map((p) => (
+          <div class="card principe">
+            <div class="icon-box" set:html={p.icon} />
+            <div>
+              <p class="principe__titre">{p.titre}</p>
+              <p class="principe__texte">{p.texte}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Étapes -->
+  <section class="section section--sm section--pale section--bordered-y">
+    <Container size="md">
+      <h2 class="section-heading etapes__heading">Comment ça se passe ?</h2>
+      <div class="etapes__list">
+        {etapes.map((e) => (
+          <div class="card card--shadow etape">
+            <span class="etape__num">{e.num}</span>
+            <div>
+              <p class="etape__titre">{e.titre}</p>
+              <p class="etape__texte">{e.texte}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Citation -->
+  <section class="section section--sm section--white">
+    <Container size="sm">
+      <figure class="citation">
+        <svg class="citation__quote" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11.3 5.4C9.3 6.3 8 8.1 8 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8zm8 0C17.3 6.3 16 8.1 16 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8z"/>
+        </svg>
+        <blockquote class="citation__texte">
+          "Disponibilité entre les séances pour les questions pratiques du quotidien.
+          Chaque séance se déroule en toute bienveillance, sans jugement."
+        </blockquote>
+        <figcaption class="citation__auteur">Laury Dernoncourt, diététicienne</figcaption>
+      </figure>
+    </Container>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <p class="cta-banner__subtitle">Envie d'en discuter ?</p>
+    <h2 class="cta-banner__title">Prenons rendez-vous.</h2>
+    <div class="cta-banner__actions">
+      <a href="/honoraires" class="btn btn--white">Prendre rendez-vous</a>
+      <a href="/contact" class="btn btn--ghost">Me contacter</a>
+    </div>
+  </div>
+
+</BaseLayout>
+
+<style>
+  /* ── Intro ─────────────────────────────────────────────────── */
+  .approche-intro { text-align: center; }
+
+  .approche-intro__title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    line-height: var(--leading-snug);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .approche-intro__title { font-size: var(--text-4xl); }
+  }
+
+  .approche-intro__body {
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  /* ── Principes ─────────────────────────────────────────────── */
+  .principes__heading {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .principes__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .principes__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .principe {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    padding: var(--space-5);
+    background-color: var(--color-creme);
+  }
+
+  .principe__titre {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-1);
+  }
+
+  .principe__texte {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Étapes ────────────────────────────────────────────────── */
+  .etapes__heading {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .etapes__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .etape {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+    padding: var(--space-5);
+  }
+
+  .etape__num {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: rgb(74 124 89 / 0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2rem;
+    text-align: right;
+  }
+
+  .etape__titre {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-1);
+  }
+
+  .etape__texte {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Citation ──────────────────────────────────────────────── */
+  .citation { text-align: center; }
+
+  .citation__quote {
+    width: 2rem;
+    height: 2rem;
+    color: rgb(74 124 89 / 0.3);
+    margin-inline: auto;
+    margin-bottom: var(--space-4);
+  }
+
+  .citation__texte {
+    color: var(--color-vert-fonce);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: var(--leading-relaxed);
+    font-style: italic;
+    margin-bottom: var(--space-4);
+  }
+
+  .citation__auteur {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+  }
+</style>

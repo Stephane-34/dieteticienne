@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import PageSection from '../components/sections/PageSection.astro';
+import PourQuiSection from '../components/sections/PourQuiSection.astro';
+import TemoignagesSection from '../components/sections/TemoignagesSection.astro';
+import Container from '../components/ui/Container.astro';
+import { sanityClient } from 'sanity:client';
+import { pageQuery } from '../lib/sanity.queries';
+import type { SanityPage } from '../lib/types';
+
+const page: SanityPage | null = await sanityClient.fetch(pageQuery, { slug: 'accueil' });
+const [hero, ...restSections] = page?.sections ?? [];
+---
+
+<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+  {!page && (
+    <div class="page-fallback">
+      <p>Page non créée dans Sanity. Rendez-vous sur <a href="/studio" class="link-vert">/studio</a> pour créer la page "accueil".</p>
+    </div>
+  )}
+  {hero && <Hero section={hero} />}
+
+  <PourQuiSection />
+
+  {restSections.length > 0 && (
+    <section class="section section--sm section--white">
+      <Container size="md">
+        <div class="home-sections">
+          {restSections.map((section) => (
+            <PageSection section={section} />
+          ))}
+        </div>
+      </Container>
+    </section>
+  )}
+
+  <TemoignagesSection />
+</BaseLayout>
+
+<style>
+  .home-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+</style>

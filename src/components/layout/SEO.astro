@@ -1,0 +1,23 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Laury Dernoncourt | Diététicienne nutritionniste — 34',
+  description = 'Laury Dernoncourt, diététicienne nutritionniste à Saint-Drézéry (34). Suivi nutritionnel personnalisé, perte de poids, TCA, pathologies chroniques. Consultations cabinet, en ligne ou à domicile.',
+} = Astro.props;
+
+const siteUrl = 'https://www.consultation-dieteticienne.com';
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Laury Dernoncourt — Diététicienne nutritionniste" />
+<link rel="canonical" href={canonical} />

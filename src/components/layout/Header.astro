@@ -1,0 +1,204 @@
+---
+import type { SiteSettings } from '../../lib/types';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+const pathname = Astro.url.pathname;
+const isActive = (path: string) =>
+  path === '/' ? pathname === '/' : pathname.startsWith(path);
+---
+
+<header class="site-header">
+  <div class="container container--xl">
+    <div class="site-header__inner">
+
+      <a href="/" class="site-header__logo">
+        <span class="site-header__logo-name">Laury Dernoncourt</span>
+        <span class="site-header__logo-title">Diététicienne nutritionniste</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Navigation principale">
+        <a href="/" class:list={['nav__link', isActive('/') && 'nav__link--active']}>Accueil</a>
+
+        <div class="nav__dropdown-wrapper">
+          <button class="nav__link">
+            Prestations
+            <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="nav__dropdown">
+            <a href="/consultations" class="nav__dropdown-item">Consultations</a>
+            <a href="/prevention" class="nav__dropdown-item">Actions de prévention</a>
+          </div>
+        </div>
+
+        <a href="/honoraires" class:list={['nav__link', isActive('/honoraires') && 'nav__link--active']}>Honoraires</a>
+        <a href="/blog" class:list={['nav__link', isActive('/blog') && 'nav__link--active']}>Blog nutrition</a>
+
+        <div class="nav__dropdown-wrapper">
+          <button class="nav__link">
+            À propos
+            <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="nav__dropdown">
+            <a href="/qui-suis-je" class="nav__dropdown-item">Qui suis-je ?</a>
+            <a href="/mon-approche" class="nav__dropdown-item">Mon approche</a>
+          </div>
+        </div>
+
+        <a href="/contact" class:list={['nav__link', isActive('/contact') && 'nav__link--active']}>Contact</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href={`tel:${settings.phone.replace(/\s/g, '')}`} class="site-header__phone">
+          {settings.phone}
+        </a>
+        <a href="/honoraires" class="btn btn--primary">Prendre rendez-vous</a>
+      </div>
+
+      <button id="menu-toggle" class="site-header__burger" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="site-header__mobile" aria-hidden="true">
+      <a href="/" class="nav__link">Accueil</a>
+      <a href="/consultations" class="nav__link">Consultations</a>
+      <a href="/prevention" class="nav__link">Actions de prévention</a>
+      <a href="/honoraires" class="nav__link">Honoraires</a>
+      <a href="/blog" class="nav__link">Blog nutrition</a>
+      <a href="/qui-suis-je" class="nav__link">Qui suis-je ?</a>
+      <a href="/mon-approche" class="nav__link">Mon approche</a>
+      <a href="/contact" class="nav__link">Contact</a>
+      <hr class="site-header__mobile-sep" />
+      <a href={`tel:${settings.phone.replace(/\s/g, '')}`} class="nav__link">{settings.phone}</a>
+      <a href="/honoraires" class="btn btn--primary site-header__mobile-cta">Prendre rendez-vous</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('site-header__mobile--open');
+    menu?.setAttribute('aria-hidden', String(!open));
+  });
+</script>
+
+<style>
+  .site-header {
+    background-color: var(--color-creme);
+    border-bottom: 1px solid var(--color-bordure);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+    gap: var(--space-4);
+  }
+
+  /* Logo */
+  .site-header__logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    flex-shrink: 0;
+    transition: opacity var(--transition-fast);
+  }
+  .site-header__logo:hover { opacity: 0.8; }
+
+  .site-header__logo-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+  }
+
+  .site-header__logo-title {
+    font-size: var(--text-xs);
+    color: var(--color-vert);
+  }
+
+  /* Nav desktop */
+  .site-header__nav {
+    display: none;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__nav { display: flex; }
+  }
+
+  /* Actions desktop */
+  .site-header__actions {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 768px) {
+    .site-header__actions { display: flex; }
+  }
+
+  .site-header__phone {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+  }
+  .site-header__phone:hover { color: var(--color-vert); }
+
+  /* Burger */
+  .site-header__burger {
+    display: flex;
+    padding: var(--space-2);
+    color: var(--color-pierre);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+  .site-header__burger:hover { color: var(--color-vert); }
+
+  @media (min-width: 1024px) {
+    .site-header__burger { display: none; }
+  }
+
+  /* Menu mobile */
+  .site-header__mobile {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-4);
+    border-top: 1px solid var(--color-bordure);
+  }
+  .site-header__mobile--open { display: flex; }
+
+  .site-header__mobile-sep {
+    border: none;
+    border-top: 1px solid var(--color-bordure);
+    margin-block: var(--space-2);
+  }
+
+  .site-header__mobile-cta {
+    text-align: center;
+    margin-top: var(--space-2);
+  }
+</style>

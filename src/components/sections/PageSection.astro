@@ -1,0 +1,96 @@
+---
+import { toHTML } from '@portabletext/to-html';
+import Button from '../ui/Button.astro';
+import type { PageSection } from '../../lib/types';
+
+interface Props {
+  section: PageSection;
+}
+
+const { section } = Astro.props;
+const { heading, body, image, imagePosition = 'none', cta } = section;
+
+const bodyHtml = body && body.length > 0 ? toHTML(body as any) : '';
+const hasImage = image?.asset?.url && imagePosition !== 'none';
+const isRow = imagePosition === 'left' || imagePosition === 'right';
+---
+
+<section
+  class:list={['page-section', isRow && 'page-section--row', imagePosition === 'right' && 'page-section--row-reverse']}
+  id={heading ? heading.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') : undefined}
+>
+  {hasImage && (
+    <div class="page-section__image-col">
+      <img
+        src={image!.asset.url}
+        alt={image!.alt ?? heading ?? ''}
+        class="page-section__image"
+        loading="lazy"
+      />
+    </div>
+  )}
+
+  {imagePosition === 'top' && hasImage && (
+    <img
+      src={image!.asset.url}
+      alt={image!.alt ?? heading ?? ''}
+      class="page-section__image page-section__image--top"
+      loading="lazy"
+    />
+  )}
+
+  <div class="page-section__content">
+    {heading && <h2 class="section-heading page-section__heading">{heading}</h2>}
+    {bodyHtml && <div class="prose" set:html={bodyHtml} />}
+    {cta?.label && cta?.href && (
+      <div class="page-section__cta">
+        <Button href={cta.href}>{cta.label}</Button>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-section {
+    margin-bottom: var(--space-6);
+    scroll-margin-top: var(--space-20);
+  }
+
+  .page-section--row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .page-section--row { flex-direction: row; }
+    .page-section--row-reverse { flex-direction: row-reverse; }
+  }
+
+  .page-section__image-col {
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .page-section__image-col { width: 40%; }
+  }
+
+  .page-section__image {
+    border-radius: var(--radius-xl);
+    width: 100%;
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+  }
+
+  .page-section__image--top {
+    margin-bottom: var(--space-6);
+  }
+
+  .page-section__content { flex: 1; }
+
+  .page-section__heading { margin-bottom: var(--space-4); }
+
+  .page-section__cta { margin-top: var(--space-6); }
+</style>

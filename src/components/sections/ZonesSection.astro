@@ -1,0 +1,43 @@
+---
+const zones = [
+  'Saint-Drézéry', 'Castries', 'Montaud', 'Sussargues',
+  'Saint-Geniès-des-Mourgues', 'Beaulieu', 'Restinclières',
+  'Jacou', 'Montferrier-sur-Lez', 'Saint-Aunès', 'Vendargues',
+  'Buzignargues', 'Galargues', 'Claret',
+];
+---
+
+<div class="zones card--pale">
+  <h3 class="zones__title">Zones de déplacement</h3>
+  <p class="zones__desc">Je me déplace à domicile dans un rayon d'environ 10 km autour de Saint-Drézéry.</p>
+  <ul class="zones__list">
+    {zones.map((z) => <li class="pill">{z}</li>)}
+  </ul>
+</div>
+
+<style>
+  .zones {
+    margin-top: var(--space-10);
+    padding: var(--space-6);
+  }
+
+  .zones__title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-1);
+  }
+
+  .zones__desc {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    margin-bottom: var(--space-4);
+  }
+
+  .zones__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

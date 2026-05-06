@@ -1,0 +1,283 @@
+/* ── Eyebrow ─────────────────────────────────────────────────── */
+.eyebrow {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-vert);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ── Titre de section ────────────────────────────────────────── */
+.section-heading {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-vert-fonce);
+  margin-bottom: var(--space-6);
+}
+
+/* ── Bouton ──────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 0.75rem var(--space-6);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  font-family: inherit;
+  line-height: 1;
+}
+
+.btn--primary {
+  background-color: var(--color-vert);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+.btn--primary:hover { background-color: var(--color-vert-survol); }
+
+.btn--outline {
+  border: 1px solid var(--color-vert);
+  color: var(--color-vert);
+  background-color: transparent;
+}
+.btn--outline:hover { background-color: var(--color-vert-pale); }
+
+.btn--white {
+  background-color: white;
+  color: var(--color-vert-fonce);
+  box-shadow: var(--shadow-sm);
+}
+.btn--white:hover { background-color: var(--color-vert-pale); }
+
+.btn--ghost {
+  border: 1px solid rgb(255 255 255 / 0.4);
+  color: white;
+  background-color: transparent;
+}
+.btn--ghost:hover { background-color: rgb(255 255 255 / 0.1); }
+
+.btn--lg { padding: 0.875rem var(--space-8); font-size: var(--text-base); }
+.btn--full { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Carte ───────────────────────────────────────────────────── */
+.card {
+  background-color: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-bordure);
+}
+
+.card--pale {
+  background-color: var(--color-vert-pale);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-bordure);
+}
+
+.card--shadow { box-shadow: var(--shadow-sm); }
+
+.card--interactive { transition: box-shadow var(--transition-fast); }
+.card--interactive:hover { box-shadow: var(--shadow-md); }
+
+/* ── Pill / badge ────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.375rem var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border: 1px solid var(--color-bordure);
+  background-color: white;
+  color: var(--color-pierre);
+  box-shadow: var(--shadow-sm);
+}
+
+.pill__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-vert);
+  flex-shrink: 0;
+}
+
+/* ── Icône dans une carte ────────────────────────────────────── */
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-vert-pale);
+  border: 1px solid var(--color-bordure);
+  color: var(--color-vert);
+}
+
+.icon-box--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ── Lien textuel vert ───────────────────────────────────────── */
+.link-vert {
+  color: var(--color-vert);
+  transition: color var(--transition-fast);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-vert:hover { color: var(--color-vert-survol); }
+
+/* ── CTA banner ──────────────────────────────────────────────── */
+.cta-banner {
+  background-color: var(--color-vert-fonce);
+  color: white;
+  padding-block: var(--space-10);
+  padding-inline: var(--space-4);
+  text-align: center;
+}
+
+.cta-banner__subtitle {
+  color: rgb(255 255 255 / 0.7);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.cta-banner__title {
+  color: white;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+
+.cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+/* ── Checklist (formations, diplômes) ────────────────────────── */
+.checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.checklist__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-pierre);
+  line-height: var(--leading-relaxed);
+}
+
+.checklist__check {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-vert);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* ── Titre de page (h1) ──────────────────────────────────────── */
+.page-title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-vert-fonce);
+  margin-bottom: var(--space-12);
+  line-height: var(--leading-snug);
+}
+
+/* ── Message de repli ────────────────────────────────────────── */
+.page-fallback {
+  text-align: center;
+  padding-block: var(--space-20);
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: rgb(107 117 104 / 0.6);
+}
+
+/* ── Calendrier de réservation (état non configuré) ──────────── */
+.cal-placeholder {
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--color-bordure);
+  background-color: var(--color-creme);
+  padding: var(--space-10);
+  text-align: center;
+}
+
+.cal-placeholder__text {
+  font-size: var(--text-sm);
+  color: var(--color-pierre);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Navigation ──────────────────────────────────────────────── */
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-pierre);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  /* reset button */
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nav__link:hover,
+.nav__link--active {
+  color: var(--color-vert);
+  background-color: var(--color-vert-pale);
+}
+.nav__link--active { font-weight: 500; }
+
+.nav__dropdown-wrapper { position: relative; }
+
+.nav__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: var(--space-1);
+  width: 13rem;
+  background-color: var(--color-creme);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding-block: var(--space-1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast);
+  z-index: 50;
+}
+.nav__dropdown-wrapper:hover .nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav__dropdown-item {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-pierre);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.nav__dropdown-item:hover {
+  background-color: var(--color-vert-pale);
+  color: var(--color-vert);
+}

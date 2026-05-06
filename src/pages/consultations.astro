@@ -1,0 +1,415 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import ZonesSection from '../components/sections/ZonesSection.astro';
+import { sanityClient } from 'sanity:client';
+import { pageQuery } from '../lib/sanity.queries';
+import type { SanityPage } from '../lib/types';
+
+const page: SanityPage = await sanityClient.fetch(pageQuery, { slug: 'consultations' });
+
+const formats = [
+  {
+    label: 'Au cabinet',
+    lieu: 'Saint-Drézéry (34)',
+    detail: '19 allée de la liberté — cabinet d\'ostéopathie',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  },
+  {
+    label: 'En ligne',
+    lieu: 'Vidéo ou téléphone',
+    detail: 'Depuis chez vous, au même tarif',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  },
+  {
+    label: 'À domicile',
+    lieu: 'Rayon ~10 km',
+    detail: 'Saint-Drézéry et communes alentour',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  },
+];
+
+const suiviItems = [
+  "Accompagnement aux courses et organisation des repas au quotidien",
+  "Travail sur l'alimentation émotionnelle et les compulsions",
+  "Reconnexion aux sensations corporelles de faim et de rassasiement",
+  "Gestion des repas en société (restaurants, fêtes, voyages)",
+  "Nombre de séances et périodicité définis ensemble",
+];
+---
+
+<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+
+  <!-- Hero -->
+  <section class="consult-hero">
+    <Container size="md">
+      <div class="consult-hero__inner">
+        <span class="eyebrow">Consultations diététiques</span>
+        <h1 class="consult-hero__title">Un suivi personnalisé,<br />où vous êtes.</h1>
+        <p class="consult-hero__body">
+          Chaque consultation se déroule dans un cadre bienveillant et sans jugement.
+          Ensemble, nous définissons des objectifs réalistes et durables, adaptés à votre quotidien.
+        </p>
+        <div class="consult-hero__actions">
+          <Button href="/honoraires">Prendre rendez-vous</Button>
+          <a href="/contact" class="btn btn--outline">Me contacter</a>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Formats -->
+  <section class="section section--sm section--white">
+    <Container>
+      <h2 class="section-heading formats__heading">3 façons de consulter</h2>
+      <div class="formats__grid">
+        {formats.map((f) => (
+          <div class="card card--interactive format-card">
+            <div class="icon-box format-card__icon" set:html={f.icon} />
+            <div>
+              <p class="format-card__label">{f.label}</p>
+              <p class="format-card__lieu">{f.lieu}</p>
+              <p class="format-card__detail">{f.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Déroulement -->
+  <section class="section section--sm section--pale section--bordered-y">
+    <Container>
+      <h2 class="section-heading deroulement__heading">Comment se déroulent les consultations ?</h2>
+      <div class="deroulement__grid">
+
+        <!-- Consultation initiale -->
+        <div class="card consultation-card">
+          <div class="consultation-card__header consultation-card__header--initiale">
+            <span class="consultation-card__num">01</span>
+            <h3 class="consultation-card__title">Consultation initiale</h3>
+            <p class="consultation-card__subtitle">Environ 1h</p>
+          </div>
+          <div class="consultation-card__body">
+            <p class="consultation-card__desc">
+              On fait connaissance. Je réalise un bilan nutritionnel complet : habitudes alimentaires,
+              histoire avec la nourriture, mode de vie, objectifs. Un moment de dialogue, sans grille préétablie.
+            </p>
+            <ul class="consultation-card__list">
+              <li>Évaluation des besoins nutritionnels</li>
+              <li>Analyse des habitudes et du contexte de vie</li>
+              <li>Définition des objectifs ensemble</li>
+              <li>Premier plan d'action personnalisé</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Consultations de suivi -->
+        <div class="card consultation-card">
+          <div class="consultation-card__header consultation-card__header--suivi">
+            <span class="consultation-card__num">02</span>
+            <h3 class="consultation-card__title">Consultations de suivi</h3>
+            <p class="consultation-card__subtitle">Environ 45 min</p>
+          </div>
+          <div class="consultation-card__body">
+            <p class="consultation-card__desc">
+              On avance à votre rythme. Chaque séance est l'occasion d'ajuster, d'approfondir
+              et de construire votre autonomie alimentaire.
+            </p>
+            <ul class="consultation-card__list">
+              {suiviItems.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </Container>
+  </section>
+
+  <!-- Approche / citation -->
+  <section class="section section--sm section--white">
+    <Container size="md">
+      <div class="approche-callout">
+        <div class="approche-callout__left">
+          <span class="eyebrow">Mon engagement</span>
+          <h2 class="approche-callout__title">Bienveillance & disponibilité</h2>
+          <p class="approche-callout__body">
+            Partager ses habitudes alimentaires n'est pas anodin. Chaque séance se déroule
+            sans jugement, dans un espace de confiance. L'objectif est de trouver une alimentation
+            qui allie plaisir et santé — et d'y arriver seul·e, sans avoir besoin de moi.
+          </p>
+          <p class="approche-callout__note">
+            Je reste disponible entre les séances pour vos questions du quotidien.
+          </p>
+        </div>
+        <div class="approche-callout__right">
+          <figure class="approche-callout__quote">
+            <svg class="approche-callout__quote-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11.3 5.4C9.3 6.3 8 8.1 8 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8zm8 0C17.3 6.3 16 8.1 16 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8z"/>
+            </svg>
+            <blockquote class="approche-callout__blockquote">
+              Pas de régimes. Pas de liste d'aliments interdits. Juste une relation apaisée avec votre assiette.
+            </blockquote>
+          </figure>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Zones -->
+  <section class="section section--sm section--pale">
+    <Container size="md">
+      <ZonesSection />
+    </Container>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ──────────────────────────────────────────────────── */
+  .consult-hero {
+    background-color: var(--color-vert-fonce);
+    padding-block: var(--space-16);
+    padding-inline: var(--space-4);
+    color: white;
+  }
+
+  .consult-hero__inner {
+    text-align: center;
+  }
+
+  .consult-hero .eyebrow {
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  .consult-hero__title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: white;
+    line-height: var(--leading-snug);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .consult-hero__title { font-size: var(--text-4xl); }
+  }
+
+  .consult-hero__body {
+    color: rgb(255 255 255 / 0.75);
+    line-height: var(--leading-relaxed);
+    max-width: 36rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-8);
+  }
+
+  .consult-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+
+  .consult-hero .btn--outline {
+    border-color: rgb(255 255 255 / 0.4);
+    color: white;
+  }
+  .consult-hero .btn--outline:hover {
+    background-color: rgb(255 255 255 / 0.1);
+  }
+
+  /* ── Formats ───────────────────────────────────────────────── */
+  .formats__heading {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .formats__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .formats__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .format-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .format-card__label {
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+  }
+
+  .format-card__lieu {
+    font-size: var(--text-sm);
+    color: var(--color-vert);
+    font-weight: 500;
+    margin-bottom: var(--space-1);
+  }
+
+  .format-card__detail {
+    font-size: var(--text-xs);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* ── Déroulement ───────────────────────────────────────────── */
+  .deroulement__heading {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .deroulement__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .deroulement__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .consultation-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .consultation-card__header {
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-bordure);
+  }
+
+  .consultation-card__header--initiale {
+    background-color: var(--color-vert-pale);
+  }
+
+  .consultation-card__header--suivi {
+    background-color: var(--color-creme);
+  }
+
+  .consultation-card__num {
+    display: block;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: rgb(74 124 89 / 0.3);
+    line-height: 1;
+    margin-bottom: var(--space-1);
+  }
+
+  .consultation-card__title {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-1);
+  }
+
+  .consultation-card__subtitle {
+    font-size: var(--text-xs);
+    color: var(--color-pierre);
+  }
+
+  .consultation-card__body {
+    padding: var(--space-6);
+    flex: 1;
+  }
+
+  .consultation-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+  }
+
+  .consultation-card__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .consultation-card__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+  }
+
+  .consultation-card__list li::before {
+    content: '';
+    display: block;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-vert);
+    flex-shrink: 0;
+    margin-top: 0.45rem;
+  }
+
+  /* ── Approche callout ──────────────────────────────────────── */
+  .approche-callout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .approche-callout { grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+
+  .approche-callout__title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-vert-fonce);
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .approche-callout__body {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-3);
+  }
+
+  .approche-callout__note {
+    font-size: var(--text-sm);
+    color: var(--color-vert);
+    font-weight: 500;
+  }
+
+  .approche-callout__quote {
+    background-color: var(--color-vert-pale);
+    border-left: 3px solid var(--color-vert);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+
+  .approche-callout__quote-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-vert);
+    opacity: 0.5;
+    margin-bottom: var(--space-3);
+  }
+
+  .approche-callout__blockquote {
+    font-size: var(--text-base);
+    color: var(--color-vert-fonce);
+    line-height: var(--leading-relaxed);
+    font-style: italic;
+    font-weight: 500;
+  }
+</style>

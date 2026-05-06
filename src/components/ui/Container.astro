@@ -1,0 +1,14 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { size = 'lg', class: className = '' } = Astro.props;
+
+const modifiers = { sm: 'container--sm', md: 'container--md', lg: '' };
+---
+
+<div class:list={['container', modifiers[size], className]}>
+  <slot />
+</div>

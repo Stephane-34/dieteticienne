@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import PageSection from '../components/sections/PageSection.astro';
+import CalComEmbed from '../components/interactive/CalComEmbed';
+import { sanityClient } from 'sanity:client';
+import { pageQuery, settingsQuery } from '../lib/sanity.queries';
+import type { SanityPage, SiteSettings } from '../lib/types';
+
+const [page, settings]: [SanityPage, SiteSettings] = await Promise.all([
+  sanityClient.fetch(pageQuery, { slug: 'honoraires' }),
+  sanityClient.fetch(settingsQuery),
+]);
+---
+
+<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+  <section class="section section--sm">
+    <Container size="md">
+      <h1 class="page-title">{page?.title}</h1>
+
+      {page?.sections && (
+        <div class="page-sections">
+          {page.sections.map((section) => <PageSection section={section} />)}
+        </div>
+      )}
+
+      <section class="rdv-section" id="rendez-vous">
+        <h2 class="rdv-section__title">Prendre rendez-vous en ligne</h2>
+        <p class="rdv-section__intro">
+          Choisissez votre créneau directement en ligne. Consultation au cabinet, en ligne ou à domicile.
+        </p>
+        {settings?.calComLink ? (
+          <CalComEmbed calLink={settings.calComLink} client:load />
+        ) : (
+          <p class="page-fallback">Calendrier en cours de configuration.</p>
+        )}
+      </section>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+
+  .rdv-section { margin-top: var(--space-16); }
+
+  .rdv-section__title {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-vert-fonce);
+    margin-bottom: var(--space-2);
+  }
+
+  .rdv-section__intro {
+    font-size: var(--text-sm);
+    color: var(--color-pierre);
+    margin-bottom: var(--space-6);
+  }
+</style>

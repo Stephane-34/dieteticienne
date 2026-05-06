@@ -1,0 +1,81 @@
+---
+interface Props {
+  formspreeId: string;
+}
+const { formspreeId } = Astro.props;
+---
+
+<form
+  id="contact-form"
+  class="form"
+  action={`https://formspree.io/f/${formspreeId}`}
+  method="POST"
+>
+  <div class="form-field">
+    <label for="cf-name" class="form-label">Nom *</label>
+    <input id="cf-name" name="name" type="text" required class="form-input" autocomplete="name" />
+  </div>
+
+  <div class="form-field">
+    <label for="cf-email" class="form-label">Email *</label>
+    <input id="cf-email" name="email" type="email" required class="form-input" autocomplete="email" />
+  </div>
+
+  <div class="form-field">
+    <label for="cf-phone" class="form-label">Téléphone</label>
+    <input id="cf-phone" name="phone" type="tel" class="form-input" autocomplete="tel" />
+  </div>
+
+  <div class="form-field">
+    <label for="cf-message" class="form-label">Message *</label>
+    <textarea id="cf-message" name="message" required rows={5} class="form-input"></textarea>
+  </div>
+
+  <p id="cf-error" class="form-error" hidden>Une erreur est survenue. Veuillez réessayer.</p>
+
+  <button type="submit" id="cf-submit" class="btn btn--primary btn--full">
+    Envoyer le message
+  </button>
+</form>
+
+<div id="cf-success" class="form-success" hidden>
+  <p class="form-success__title">Message envoyé !</p>
+  <p class="form-success__body">Je vous répondrai dans les plus brefs délais.</p>
+</div>
+
+<script>
+  const form     = document.getElementById('contact-form') as HTMLFormElement | null;
+  const success  = document.getElementById('cf-success')  as HTMLElement | null;
+  const error    = document.getElementById('cf-error')    as HTMLElement | null;
+  const submit   = document.getElementById('cf-submit')   as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !submit) return;
+
+    submit.disabled = true;
+    submit.textContent = 'Envoi en cours…';
+    if (error) error.hidden = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (res.ok) {
+        form.hidden = true;
+        if (success) success.hidden = false;
+      } else {
+        if (error) error.hidden = false;
+        submit.disabled = false;
+        submit.textContent = 'Envoyer le message';
+      }
+    } catch {
+      if (error) error.hidden = false;
+      submit.disabled = false;
+      submit.textContent = 'Envoyer le message';
+    }
+  });
+</script>

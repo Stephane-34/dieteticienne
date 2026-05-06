@@ -1,0 +1,139 @@
+---
+import type { SiteSettings } from '../../lib/types';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container container--xl">
+    <div class="site-footer__grid">
+
+      <div class="site-footer__col">
+        <p class="site-footer__brand">Laury Dernoncourt</p>
+        <p class="site-footer__brand-title">Diététicienne nutritionniste</p>
+        <address class="site-footer__address">{settings.address}</address>
+        <p class="site-footer__note">Consultations à domicile : rayon ~10 km</p>
+        <p class="site-footer__note">Paiement : CB, espèces, chèques</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Horaires</h3>
+        <ul class="site-footer__hours">
+          {settings.hours.map((h) => (
+            <li>
+              {h.day && <span class="site-footer__day">{h.day} </span>}
+              {h.time}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Contact</h3>
+        <div class="site-footer__contact">
+          <a href={`mailto:${settings.email}`} class="site-footer__link">{settings.email}</a>
+          <a href={`tel:${settings.phone.replace(/\s/g, '')}`} class="site-footer__link">{settings.phone}</a>
+        </div>
+        <a href="/honoraires" class="btn btn--primary site-footer__cta">Prendre rendez-vous</a>
+      </div>
+    </div>
+
+    <p class="site-footer__legal">
+      © {new Date().getFullYear()} Laury Dernoncourt — Diététicienne nutritionniste — Saint-Drézéry (34)
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-vert-fonce);
+    color: rgb(255 255 255 / 0.7);
+    margin-top: var(--space-20);
+  }
+
+  .site-footer .container {
+    padding-block: var(--space-14);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .site-footer__brand {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: white;
+    margin-bottom: var(--space-1);
+  }
+
+  .site-footer__brand-title {
+    font-size: var(--text-xs);
+    color: var(--color-vert);
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__address {
+    font-style: normal;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    white-space: pre-line;
+  }
+
+  .site-footer__note {
+    font-size: var(--text-sm);
+    margin-top: var(--space-3);
+  }
+
+  .site-footer__heading {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: white;
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__hours {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__day {
+    color: rgb(255 255 255 / 0.9);
+    font-weight: 500;
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .site-footer__link {
+    color: inherit;
+    transition: color var(--transition-fast);
+  }
+  .site-footer__link:hover { color: white; }
+
+  .site-footer__legal {
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    text-align: center;
+    font-size: var(--text-xs);
+    color: rgb(255 255 255 / 0.3);
+  }
+</style>
