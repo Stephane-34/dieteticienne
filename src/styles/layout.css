@@ -20,7 +20,8 @@
 }
 
 .section--sm   { padding-block: var(--space-10); }
-.section--pale { background-color: var(--color-vert-pale); }
+.section--pale  { background-color: var(--color-vert-pale); }
+.section--creme { background-color: var(--color-creme); }
 .section--white { background-color: white; }
 .section--dark {
   background-color: var(--color-vert-fonce);
