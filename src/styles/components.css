@@ -3,7 +3,7 @@
   display: block;
   font-size: var(--text-xs);
   font-weight: 500;
-  color: var(--color-vert);
+  color: var(--color-accent);
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -101,7 +101,7 @@
   width: 0.375rem;
   height: 0.375rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-vert);
+  background-color: var(--color-accent);
   flex-shrink: 0;
 }
 

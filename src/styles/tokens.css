@@ -8,6 +8,8 @@
   --color-pierre:      #6b7568;
   --color-bordure:     #dde8df;
   --color-texte:       #2d3830;
+  --color-accent:      #c06b50;
+  --color-accent-pale: #fdf0ed;
 
   /* ── Espacements (échelle ×4px) ───────────────────────────── */
   --space-1:  0.25rem;   /*  4px */
