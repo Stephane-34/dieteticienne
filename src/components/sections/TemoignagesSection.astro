@@ -1,30 +1,33 @@
 ---
 import Container from '../ui/Container.astro';
+import { sanityClient } from 'sanity:client';
+import { testimonialsQuery } from '../../lib/sanity.queries';
+import type { TestimonialsSectionData } from '../../lib/types';
 
-const temoignages = [
-  {
-    texte: "J'ai perdu 8 kg en 4 mois sans jamais avoir l'impression de me priver. Laury m'a aidé à comprendre mes habitudes alimentaires et à les modifier progressivement. Je recommande vivement !",
-    nom: 'Laurent',
-    detail: 'Objectif perte de poids',
-  },
-  {
-    texte: "Suite à mon diagnostic de diabète de type 2, j'avais besoin d'un accompagnement sérieux. Laury m'a fourni des conseils clairs, pratiques et adaptés à mon quotidien. En quelques semaines, mes glycémies se sont nettement améliorées.",
-    nom: 'Marie-Christine',
-    detail: 'Diabète de type 2',
-  },
-  {
-    texte: "Ma fille de 3 ans refusait de manger beaucoup d'aliments. Grâce aux conseils de Laury, nous avons pu diversifier son alimentation en douceur. L'approche bienveillante et les outils concrets ont vraiment fait la différence.",
-    nom: 'Sophie',
-    detail: 'Néophobie alimentaire',
-  },
-];
+const FALLBACK: TestimonialsSectionData = {
+  heading: 'Ils témoignent',
+  intro: 'Des parcours réels, des résultats durables.',
+  items: [
+    { texte: "J'ai perdu 8 kg en 4 mois sans jamais avoir l'impression de me priver. Laury m'a aidé à comprendre mes habitudes alimentaires et à les modifier progressivement. Je recommande vivement !", nom: 'Laurent', detail: 'Objectif perte de poids' },
+    { texte: "Suite à mon diagnostic de diabète de type 2, j'avais besoin d'un accompagnement sérieux. Laury m'a fourni des conseils clairs, pratiques et adaptés à mon quotidien. En quelques semaines, mes glycémies se sont nettement améliorées.", nom: 'Marie-Christine', detail: 'Diabète de type 2' },
+    { texte: "Ma fille de 3 ans refusait de manger beaucoup d'aliments. Grâce aux conseils de Laury, nous avons pu diversifier son alimentation en douceur. L'approche bienveillante et les outils concrets ont vraiment fait la différence.", nom: 'Sophie', detail: 'Néophobie alimentaire' },
+  ],
+};
+
+const raw: TestimonialsSectionData | null = await sanityClient.fetch(testimonialsQuery);
+const data: TestimonialsSectionData = {
+  heading: raw?.heading ?? FALLBACK.heading,
+  intro: raw?.intro ?? FALLBACK.intro,
+  items: raw?.items && raw.items.length > 0 ? raw.items : FALLBACK.items,
+};
+const temoignages = data.items!;
 ---
 
 <section class="section section--sm section--white section--border-top">
   <Container>
     <div class="temoignages__header">
-      <h2 class="section-heading">Ils témoignent</h2>
-      <p class="temoignages__intro">Des parcours réels, des résultats durables.</p>
+      <h2 class="section-heading">{data.heading}</h2>
+      <p class="temoignages__intro">{data.intro}</p>
     </div>
 
     <ul class="temoignages__grid">

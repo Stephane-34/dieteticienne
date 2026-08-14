@@ -32,16 +32,29 @@ blog.css        → .post-card, .category-tag, .prose
 
 | Token | Valeur | Usage |
 |---|---|---|
-| `--color-vert` | `#4a7c59` | Principal — boutons, liens, icônes |
-| `--color-vert-fonce` | `#1a3326` | Titres, fonds sombres (cta-banner) |
-| `--color-vert-pale` | `#edf4ef` | Fonds de sections (section--pale) |
+| `--color-vert` | `#8A9E9E` | Vert-gris eucalyptus — boutons primaires, liens, icônes (texte blanc dessus) |
+| `--color-vert-survol` | `#728787` | Vert assombri — hover boutons/liens |
+| `--color-vert-pale` | `#D9EAE9` | Turquoise très pâle — fonds secondaires (section--pale, hero, hover outline, form success, tags, pills…) |
+| `--color-vert-fonce` | `#1F373B` | Bleu-vert nuit — titres, fonds sombres (cta-banner, section--dark) |
 | `--color-creme` | `#faf9f6` | Fond body, section--creme |
-| `--color-accent` | `#c06b50` | Terracotta — touches uniquement (eyebrow, numéros, dots) |
-| `--color-accent-pale` | `#fdf0ed` | Fond des blocs accent (citations) |
+| `--color-accent` | `#E89B9E` | Rose terracotta doux — touches (eyebrow, numéros, dots, bordures accent) |
+| `--color-accent-pale` | `#f9e4e5` | Fond des blocs accent (citations, alertes douces) |
+| `--color-jaune` | `#EDCE6F` | Jaune moutarde — accent tertiaire, touches uniquement |
+| `--color-jaune-pale` | `#fbeecb` | Fond doux jaune — badges, tags |
 | `--color-pierre` | `#6b7568` | Texte secondaire |
-| `--color-bordure` | `#dde8df` | Bordures, séparateurs |
+| `--color-bordure` | `#e5eeed` | Bordures, séparateurs |
+| `--color-texte` | `#1F373B` | Texte courant (= vert-fonce, contraste WCAG AA) |
 
-**Règle accent** : `--color-accent` s'utilise en touche uniquement — jamais en fond de section, jamais sur des blocs larges.
+**Règle accent** : `--color-accent` et `--color-jaune` s'utilisent **en touche uniquement** — jamais en fond de section, jamais sur des blocs larges. Le fond doit rester sur `--color-creme`, `--color-vert-pale`, `--color-vert-fonce` ou blanc.
+
+## Typographie
+
+| Token | Valeur | Usage |
+|---|---|---|
+| `--font-serif` | `'Fraunces', Georgia, serif` | Titres (h1-h4, section-heading), touches éditoriales |
+| `--font-sans` | `'Instrument Sans', system-ui, sans-serif` | Body, boutons, formulaires, UI |
+
+Chargées via Google Fonts dans `BaseLayout.astro` (preconnect + `display=swap`).
 
 ## Composants notables
 
@@ -52,8 +65,16 @@ blog.css        → .post-card, .category-tag, .prose
 
 ## Pages
 
-- **Consultations** (`/consultations`) et **Prévention** (`/prevention`) : layouts bespoke statiques. Ne pas revenir à un rendu générique `PageSection` depuis Sanity — le contenu est connu et le layout visuel est intentionnel.
-- Les autres pages (`/consultations`, `/honoraires`, `/qui-suis-je`, etc.) combinent données Sanity + sections statiques.
+Toutes les pages sont administrables via Sanity Studio (`/studio`). Chaque page a un schéma dédié (`consultationsPage`, `monApprochePage`, `quiSuisJePage`, `preventionPage`, `pourQuiSection`) qui expose ses textes, listes et icônes à Laury. Le layout visuel reste maîtrisé côté code (fichier `.astro`) — Sanity ne modélise que le contenu, pas la structure.
+
+**Pattern à respecter pour tout nouveau contenu :**
+1. Schéma dans `sanity/schemas/xxxPage.ts` (singleton via `__experimental_actions: ['update', 'publish']`)
+2. Enregistré dans `sanity/schemas/index.ts`
+3. Query dans `src/lib/sanity.queries.ts`
+4. Type dans `src/lib/types.ts`
+5. Page/composant : `const data = { ...FALLBACK, ...(raw ?? {}) }` — les fallbacks en dur garantissent que la page rend correctement même si Sanity est vide ou en cours d'édition.
+
+**Icônes :** centralisées dans `src/lib/icons.ts` (`ICONS`, `ICON_OPTIONS`, `resolveIcon`). Ajouter une nouvelle icône → l'ajouter à `ICONS`, `ICON_OPTIONS`, et proposer sa clé dans le dropdown du schéma qui l'utilise.
 
 ## Sanity
 

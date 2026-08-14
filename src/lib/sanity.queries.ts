@@ -18,7 +18,17 @@ export const settingsQuery = `
     phone, email, address,
     hours[] { day, time },
     calComLink,
-    formspreeId
+    formspreeId,
+    zonesTitle, zonesDesc, zonesList,
+    footerBrand, footerBrandTitle, footerNotes, footerLegal
+  }
+`;
+
+export const testimonialsQuery = `
+  *[_type == "testimonialsSection"][0] {
+    heading,
+    intro,
+    items[] { texte, nom, detail }
   }
 `;
 
@@ -38,6 +48,7 @@ export const postQuery = `
     title,
     publishedAt,
     body,
+    excerpt,
     mainImage { asset->{ url }, alt },
     seoTitle,
     seoDescription,
@@ -48,3 +59,27 @@ export const postQuery = `
 export const postSlugsQuery = `
   *[_type == "post"] { "slug": slug.current }
 `;
+
+export const sitemapPostsQuery = `
+  *[_type == "post" && defined(slug.current)] {
+    "slug": slug.current,
+    _updatedAt,
+    publishedAt
+  }
+`;
+
+export const pourQuiQuery = `
+  *[_type == "pourQuiSection"][0] {
+    heading,
+    intro,
+    items[] { title, description, icon },
+    footerText,
+    footerLinkLabel,
+    footerLinkHref
+  }
+`;
+
+export const consultationsPageQuery = `*[_type == "consultationsPage"][0]{...}`;
+export const monApprochePageQuery = `*[_type == "monApprochePage"][0]{...}`;
+export const quiSuisJePageQuery = `*[_type == "quiSuisJePage"][0]{ ..., introPhoto{asset->{url}} }`;
+export const preventionPageQuery = `*[_type == "preventionPage"][0]{...}`;

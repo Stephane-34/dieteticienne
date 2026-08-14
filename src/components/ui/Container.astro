@@ -1,12 +1,12 @@
 ---
 interface Props {
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   class?: string;
 }
 
 const { size = 'lg', class: className = '' } = Astro.props;
 
-const modifiers = { sm: 'container--sm', md: 'container--md', lg: '' };
+const modifiers = { sm: 'container--sm', md: 'container--md', lg: '', xl: 'container--xl' };
 ---
 
 <div class:list={['container', modifiers[size], className]}>

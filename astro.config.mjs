@@ -8,6 +8,7 @@ import sanity from '@sanity/astro';
 const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
 
 export default defineConfig({
+  site: 'https://www.consultation-dieteticienne.com',
   output: 'static',
   adapter: vercel(),
   integrations: [

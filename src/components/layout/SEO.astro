@@ -2,22 +2,106 @@
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedAt?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = 'Laury Dernoncourt | Diététicienne nutritionniste — 34',
-  description = 'Laury Dernoncourt, diététicienne nutritionniste à Saint-Drézéry (34). Suivi nutritionnel personnalisé, perte de poids, TCA, pathologies chroniques. Consultations cabinet, en ligne ou à domicile.',
+  title = 'Laury Dernoncourt | Diététicienne nutritionniste — Saint-Drézéry (34)',
+  description = "Laury Dernoncourt, diététicienne nutritionniste à Saint-Drézéry (34). Suivi personnalisé, perte de poids, TCA, pathologies chroniques. Cabinet, en ligne ou à domicile.",
+  image = '/og-image.svg',
+  type = 'website',
+  publishedAt,
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = 'https://www.consultation-dieteticienne.com';
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL(image, siteUrl).href;
+
+// JSON-LD LocalBusiness — chargé sur toutes les pages pour aider Google
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'MedicalBusiness'],
+  name: 'Laury Dernoncourt — Diététicienne nutritionniste',
+  description,
+  image: ogImage,
+  url: siteUrl,
+  telephone: '+33766108270',
+  email: 'laury.diet@gmail.com',
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '19 allée de la liberté',
+    postalCode: '34160',
+    addressLocality: 'Saint-Drézéry',
+    addressRegion: 'Hérault',
+    addressCountry: 'FR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 43.7167,
+    longitude: 4.0333,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Saint-Drézéry' },
+    { '@type': 'City', name: 'Montpellier' },
+    { '@type': 'AdministrativeArea', name: 'Hérault' },
+  ],
+  medicalSpecialty: 'Nutrition',
+  founder: {
+    '@type': 'Person',
+    name: 'Laury Dernoncourt',
+    jobTitle: 'Diététicienne nutritionniste',
+  },
+};
+
+const article = type === 'article' && publishedAt
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      image: ogImage,
+      datePublished: publishedAt,
+      author: { '@type': 'Person', name: 'Laury Dernoncourt' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Laury Dernoncourt — Diététicienne',
+        logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', siteUrl).href },
+      },
+      mainEntityOfPage: canonical,
+    }
+  : null;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+<meta name="theme-color" content="#4a7c59" />
+
+<!-- Open Graph -->
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content={type} />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:site_name" content="Laury Dernoncourt — Diététicienne nutritionniste" />
-<link rel="canonical" href={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+{publishedAt && <meta property="article:published_time" content={publishedAt} />}
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+{article && <script type="application/ld+json" set:html={JSON.stringify(article)} />}

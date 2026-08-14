@@ -13,11 +13,13 @@ const { settings } = Astro.props;
     <div class="site-footer__grid">
 
       <div class="site-footer__col">
-        <p class="site-footer__brand">Laury Dernoncourt</p>
-        <p class="site-footer__brand-title">Diététicienne nutritionniste</p>
+        <p class="site-footer__brand">{settings.footerBrand ?? 'Laury Dernoncourt'}</p>
+        <p class="site-footer__brand-title">{settings.footerBrandTitle ?? 'Diététicienne nutritionniste'}</p>
         <address class="site-footer__address">{settings.address}</address>
-        <p class="site-footer__note">Consultations à domicile : rayon ~10 km</p>
-        <p class="site-footer__note">Paiement : CB, espèces, chèques</p>
+        {(settings.footerNotes ?? [
+          'Consultations à domicile : rayon ~10 km',
+          'Paiement : CB, espèces, chèques',
+        ]).map((note) => <p class="site-footer__note">{note}</p>)}
       </div>
 
       <div class="site-footer__col">
@@ -38,12 +40,12 @@ const { settings } = Astro.props;
           <a href={`mailto:${settings.email}`} class="site-footer__link">{settings.email}</a>
           <a href={`tel:${settings.phone.replace(/\s/g, '')}`} class="site-footer__link">{settings.phone}</a>
         </div>
-        <a href="/honoraires" class="btn btn--primary site-footer__cta">Prendre rendez-vous</a>
+        <a href="/honoraires" class="btn btn--rdv site-footer__cta">Prendre rendez-vous</a>
       </div>
     </div>
 
     <p class="site-footer__legal">
-      © {new Date().getFullYear()} Laury Dernoncourt — Diététicienne nutritionniste — Saint-Drézéry (34)
+      {settings.footerLegal ?? `© ${new Date().getFullYear()} Laury Dernoncourt — Diététicienne nutritionniste — Saint-Drézéry (34)`}
     </p>
   </div>
 </footer>

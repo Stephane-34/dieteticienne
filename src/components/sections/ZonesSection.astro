@@ -1,15 +1,24 @@
 ---
-const zones = [
+import { sanityClient } from 'sanity:client';
+import { settingsQuery } from '../../lib/sanity.queries';
+import type { SiteSettings } from '../../lib/types';
+
+const FALLBACK_ZONES = [
   'Saint-Drézéry', 'Castries', 'Montaud', 'Sussargues',
   'Saint-Geniès-des-Mourgues', 'Beaulieu', 'Restinclières',
   'Jacou', 'Montferrier-sur-Lez', 'Saint-Aunès', 'Vendargues',
   'Buzignargues', 'Galargues', 'Claret',
 ];
+
+const settings: SiteSettings | null = await sanityClient.fetch(settingsQuery);
+const title = settings?.zonesTitle ?? 'Zones de déplacement';
+const desc = settings?.zonesDesc ?? "Je me déplace à domicile dans un rayon d'environ 10 km autour de Saint-Drézéry.";
+const zones = settings?.zonesList && settings.zonesList.length > 0 ? settings.zonesList : FALLBACK_ZONES;
 ---
 
 <div class="zones card--pale">
-  <h3 class="zones__title">Zones de déplacement</h3>
-  <p class="zones__desc">Je me déplace à domicile dans un rayon d'environ 10 km autour de Saint-Drézéry.</p>
+  <h3 class="zones__title">{title}</h3>
+  <p class="zones__desc">{desc}</p>
   <ul class="zones__list">
     {zones.map((z) => <li class="pill">{z}</li>)}
   </ul>

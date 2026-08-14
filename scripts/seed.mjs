@@ -266,6 +266,25 @@ const documents = [
       ]),
     ],
   },
+
+  // ─── Section « Pour qui ? » (home) ─────────────────────────
+  {
+    _id: 'pourQuiSection',
+    _type: 'pourQuiSection',
+    heading: 'Pour qui ?',
+    intro: "Je vous accompagne quelle que soit votre situation. Voici quelques motifs fréquents de consultation.",
+    items: [
+      { _key: 'tca', title: 'Troubles du Comportement Alimentaire', description: 'Anorexie, boulimie, hyperphagie, orthorexie — accompagnement doux et sans jugement.', icon: 'lightbulb' },
+      { _key: 'poids', title: 'Perte et prise de poids', description: 'Retrouver un poids de forme durable, sans régimes restrictifs ni frustration.', icon: 'arrow-up' },
+      { _key: 'patho', title: 'Pathologies chroniques', description: 'Diabète, maladies cardio-vasculaires, insuffisance rénale, cancer, hypertension.', icon: 'activity' },
+      { _key: 'enfants', title: 'Alimentation des jeunes enfants', description: 'Diversification alimentaire, allergies, sélectivité et néophobie alimentaire.', icon: 'child' },
+      { _key: 'enceinte', title: 'Femme enceinte et allaitante', description: "Nutrition adaptée pendant la grossesse et l'allaitement pour maman et bébé.", icon: 'pregnant' },
+      { _key: 'gastro', title: 'Troubles gastro-intestinaux', description: "Syndrome de l'intestin irritable, MICI, reflux gastrique, constipation.", icon: 'location' },
+    ],
+    footerText: "Vous ne vous reconnaissez pas dans ces situations&nbsp;?",
+    footerLinkLabel: 'Contactez-moi',
+    footerLinkHref: '/contact',
+  },
 ];
 
 // ─── Exécution ────────────────────────────────────────────────────────────────

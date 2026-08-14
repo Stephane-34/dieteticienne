@@ -13,28 +13,37 @@ const [page, settings]: [SanityPage, SiteSettings] = await Promise.all([
 ]);
 ---
 
-<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+<BaseLayout
+  title={page?.seoTitle ?? "Honoraires & prise de rendez-vous | Laury Dernoncourt — Diététicienne"}
+  description={page?.seoDescription ?? "Tarifs des consultations diététiques et prise de rendez-vous en ligne. Cabinet à Saint-Drézéry (34), visio ou domicile. Diététicienne nutritionniste diplômée."}
+>
   <section class="section section--sm">
     <Container size="md">
-      <h1 class="page-title">{page?.title}</h1>
+      <h1 class="page-title">{page?.title ?? "Honoraires & prise de rendez-vous"}</h1>
 
       {page?.sections && (
         <div class="page-sections">
           {page.sections.map((section) => <PageSection section={section} />)}
         </div>
       )}
+    </Container>
+  </section>
 
-      <section class="rdv-section" id="rendez-vous">
+  <section class="section section--sm" id="rendez-vous">
+    <Container size="xl">
+      <div class="rdv-section">
         <h2 class="rdv-section__title">Prendre rendez-vous en ligne</h2>
         <p class="rdv-section__intro">
           Choisissez votre créneau directement en ligne. Consultation au cabinet, en ligne ou à domicile.
         </p>
         {settings?.calComLink ? (
-          <CalComEmbed calLink={settings.calComLink} client:load />
+          <div class="rdv-section__embed">
+            <CalComEmbed calLink={settings.calComLink} client:load />
+          </div>
         ) : (
           <p class="page-fallback">Calendrier en cours de configuration.</p>
         )}
-      </section>
+      </div>
     </Container>
   </section>
 </BaseLayout>
@@ -47,18 +56,31 @@ const [page, settings]: [SanityPage, SiteSettings] = await Promise.all([
     margin-bottom: var(--space-12);
   }
 
-  .rdv-section { margin-top: var(--space-16); }
+  .rdv-section { text-align: center; }
 
   .rdv-section__title {
-    font-size: var(--text-2xl);
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-weight: 500;
     color: var(--color-vert-fonce);
     margin-bottom: var(--space-2);
+    letter-spacing: -0.01em;
   }
 
   .rdv-section__intro {
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     color: var(--color-pierre);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  .rdv-section__embed {
+    background-color: white;
+    border: 1px solid var(--color-bordure);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
   }
 </style>

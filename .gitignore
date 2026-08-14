@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # dossier parasite
 y/
+
+# imports temporaires (assets récupérés depuis l'ancien site à trier)
+imports/

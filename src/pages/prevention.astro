@@ -2,69 +2,84 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/ui/Container.astro';
 import { sanityClient } from 'sanity:client';
-import { pageQuery } from '../lib/sanity.queries';
-import type { SanityPage } from '../lib/types';
+import { preventionPageQuery } from '../lib/sanity.queries';
+import { resolveIcon } from '../lib/icons';
+import type { PreventionPageData } from '../lib/types';
 
-const page: SanityPage = await sanityClient.fetch(pageQuery, { slug: 'prevention' });
+const FALLBACK: PreventionPageData = {
+  seoTitle: "Prévention & ateliers nutrition | Entreprises, écoles, associations — Laury Dernoncourt",
+  seoDescription: "Ateliers et interventions nutrition sur mesure pour entreprises, écoles et associations dans l'Hérault. Prévention santé, éducation nutritionnelle.",
+  heroEyebrow: "Prévention & éducation nutritionnelle",
+  heroTitle: "La nutrition au cœur\nde vos actions.",
+  heroBody: "J'interviens auprès des professionnels, collectivités et établissements pour sensibiliser vos équipes ou résidents à une alimentation équilibrée — avec pédagogie, bienveillance et pratique.",
+  heroCtaLabel: "Me contacter pour un devis", heroCtaHref: "/contact",
+  publicsTitle: "À qui je m'adresse ?",
+  publics: [
+    {
+      label: 'Entreprises & équipes',
+      desc: 'Améliorer le bien-être au travail par des ateliers nutrition pratiques et accessibles, adaptés aux contraintes du quotidien professionnel.',
+      services: [
+        "Ateliers collectifs thématiques (idées reçues, manger avec un petit budget, réduire sa consommation de viande…)",
+        "Animation collective nutrition sur mesure",
+        "Consultations individuelles pour les membres de l'équipe",
+      ],
+      icon: 'briefcase', color: 'vert',
+    },
+    {
+      label: 'Collectivités',
+      desc: 'Interventions auprès des structures publiques pour éduquer différents publics à une alimentation équilibrée, accessible et plaisante.',
+      services: [
+        "Création de plans alimentaires et menus équilibrés",
+        "Éducation nutritionnelle auprès de différents publics",
+        "Ateliers pratiques animés en groupe",
+      ],
+      icon: 'users', color: 'neutre',
+    },
+    {
+      label: 'EHPAD & établissements',
+      desc: 'Un accompagnement spécialisé pour les établissements accueillant des personnes âgées ou vulnérables, avec une attention particulière à la dénutrition.',
+      services: [
+        "Dépistage de la dénutrition auprès des résidents",
+        "Ateliers culinaires adaptés et réalisation de menus",
+        "Éducation nutritionnelle des équipes soignantes",
+      ],
+      icon: 'activity', color: 'neutre',
+    },
+  ],
+  pourquoiEyebrow: "Pourquoi faire appel à une diététicienne ?",
+  pourquoiTitle: "Un regard expert,\nun message qui passe.",
+  pourquoiBody: "Les actions de prévention en nutrition sont plus efficaces quand elles sont portées par une professionnelle de santé formée, sans discours culpabilisant. Mon objectif : que votre public reparte avec des outils concrets et applicables.",
+  pourquoiCtaLabel: "Discutons de votre projet", pourquoiCtaHref: "/contact",
+  pourquoiAvantages: [
+    'Format adapté à votre public et votre budget',
+    "Diététicienne diplômée et inscrite à l'ARS",
+    'Approche bienveillante, sans discours culpabilisant',
+    'Possibilité de devis sur-mesure',
+  ],
+  ctaSubtitle: "Un projet ? Une question ?",
+  ctaTitle: "Parlons-en.",
+  ctaButton1Label: "Me contacter", ctaButton1Href: "/contact",
+  ctaButton2Label: "En savoir plus sur mon parcours", ctaButton2Href: "/qui-suis-je",
+};
 
-const publics = [
-  {
-    label: 'Entreprises & équipes',
-    desc: 'Améliorer le bien-être au travail par des ateliers nutrition pratiques et accessibles, adaptés aux contraintes du quotidien professionnel.',
-    services: [
-      "Ateliers collectifs thématiques (idées reçues, manger avec un petit budget, réduire sa consommation de viande…)",
-      "Animation collective nutrition sur mesure",
-      "Consultations individuelles pour les membres de l'équipe",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>`,
-    color: 'vert',
-  },
-  {
-    label: 'Collectivités',
-    desc: 'Interventions auprès des structures publiques pour éduquer différents publics à une alimentation équilibrée, accessible et plaisante.',
-    services: [
-      "Création de plans alimentaires et menus équilibrés",
-      "Éducation nutritionnelle auprès de différents publics",
-      "Ateliers pratiques animés en groupe",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-    color: 'neutre',
-  },
-  {
-    label: 'EHPAD & établissements',
-    desc: 'Un accompagnement spécialisé pour les établissements accueillant des personnes âgées ou vulnérables, avec une attention particulière à la dénutrition.',
-    services: [
-      "Dépistage de la dénutrition auprès des résidents",
-      "Ateliers culinaires adaptés et réalisation de menus",
-      "Éducation nutritionnelle des équipes soignantes",
-    ],
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
-    color: 'neutre',
-  },
-];
-
-const avantages = [
-  { texte: 'Format adapté à votre public et votre budget' },
-  { texte: 'Diététicienne diplômée et inscrite à l\'ARS' },
-  { texte: 'Approche bienveillante, sans discours culpabilisant' },
-  { texte: 'Possibilité de devis sur-mesure' },
-];
+const raw: PreventionPageData | null = await sanityClient.fetch(preventionPageQuery);
+const data: PreventionPageData = { ...FALLBACK, ...(raw ?? {}) };
+const publics = data.publics ?? FALLBACK.publics!;
+const avantages = data.pourquoiAvantages ?? FALLBACK.pourquoiAvantages!;
 ---
 
-<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+<BaseLayout title={data.seoTitle} description={data.seoDescription}>
 
   <!-- Hero -->
   <section class="prev-hero">
     <Container size="md">
       <div class="prev-hero__inner">
-        <span class="eyebrow">Prévention & éducation nutritionnelle</span>
-        <h1 class="prev-hero__title">La nutrition au cœur<br />de vos actions.</h1>
-        <p class="prev-hero__body">
-          J'interviens auprès des professionnels, collectivités et établissements
-          pour sensibiliser vos équipes ou résidents à une alimentation équilibrée —
-          avec pédagogie, bienveillance et pratique.
-        </p>
-        <a href="/contact" class="btn btn--white prev-hero__cta">Me contacter pour un devis</a>
+        <span class="eyebrow">{data.heroEyebrow}</span>
+        <h1 class="prev-hero__title" set:html={data.heroTitle?.replace(/\n/g, '<br/>')} />
+        <p class="prev-hero__body">{data.heroBody}</p>
+        {data.heroCtaHref && (
+          <a href={data.heroCtaHref} class="btn btn--white prev-hero__cta">{data.heroCtaLabel}</a>
+        )}
       </div>
     </Container>
   </section>
@@ -72,17 +87,17 @@ const avantages = [
   <!-- Publics -->
   <section class="section section--sm section--white">
     <Container>
-      <h2 class="section-heading publics__heading">À qui je m'adresse ?</h2>
+      <h2 class="section-heading publics__heading">{data.publicsTitle}</h2>
       <div class="publics__grid">
         {publics.map((pub) => (
           <div class:list={['card public-card', pub.color === 'vert' && 'public-card--vert']}>
             <div class="public-card__top">
-              <div class="icon-box public-card__icon" set:html={pub.icon} />
+              <div class="icon-box public-card__icon" set:html={resolveIcon(pub.icon)} />
               <h3 class="public-card__label">{pub.label}</h3>
               <p class="public-card__desc">{pub.desc}</p>
             </div>
             <ul class="public-card__services">
-              {pub.services.map((s) => (
+              {(pub.services ?? []).map((s) => (
                 <li class="public-card__service">
                   <svg class="public-card__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -102,20 +117,18 @@ const avantages = [
     <Container size="md">
       <div class="pourquoi__grid">
         <div class="pourquoi__left">
-          <span class="eyebrow">Pourquoi faire appel à une diététicienne ?</span>
-          <h2 class="pourquoi__title">Un regard expert,<br />un message qui passe.</h2>
-          <p class="pourquoi__body">
-            Les actions de prévention en nutrition sont plus efficaces quand elles sont
-            portées par une professionnelle de santé formée, sans discours culpabilisant.
-            Mon objectif : que votre public reparte avec des outils concrets et applicables.
-          </p>
-          <a href="/contact" class="btn btn--primary">Discutons de votre projet</a>
+          <span class="eyebrow">{data.pourquoiEyebrow}</span>
+          <h2 class="pourquoi__title" set:html={data.pourquoiTitle?.replace(/\n/g, '<br/>')} />
+          <p class="pourquoi__body">{data.pourquoiBody}</p>
+          {data.pourquoiCtaHref && (
+            <a href={data.pourquoiCtaHref} class="btn btn--primary">{data.pourquoiCtaLabel}</a>
+          )}
         </div>
         <div class="pourquoi__right">
-          {avantages.map((a) => (
+          {avantages.map((texte) => (
             <div class="avantage">
               <span class="avantage__dot"></span>
-              <p class="avantage__texte">{a.texte}</p>
+              <p class="avantage__texte">{texte}</p>
             </div>
           ))}
         </div>
@@ -125,11 +138,11 @@ const avantages = [
 
   <!-- CTA -->
   <div class="cta-banner">
-    <p class="cta-banner__subtitle">Un projet ? Une question ?</p>
-    <h2 class="cta-banner__title">Parlons-en.</h2>
+    <p class="cta-banner__subtitle">{data.ctaSubtitle}</p>
+    <h2 class="cta-banner__title">{data.ctaTitle}</h2>
     <div class="cta-banner__actions">
-      <a href="/contact" class="btn btn--white">Me contacter</a>
-      <a href="/qui-suis-je" class="btn btn--ghost">En savoir plus sur mon parcours</a>
+      {data.ctaButton1Href && <a href={data.ctaButton1Href} class="btn btn--white">{data.ctaButton1Label}</a>}
+      {data.ctaButton2Href && <a href={data.ctaButton2Href} class="btn btn--ghost">{data.ctaButton2Label}</a>}
     </div>
   </div>
 

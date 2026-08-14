@@ -25,7 +25,7 @@ const bodyHtml = section.body && section.body.length > 0 ? toHTML(section.body a
       <span>Saint-Drézéry (34)</span>
     </div>
 
-    <h1 class="hero__title">{section.heading}</h1>
+    <h1 class="hero__title">{section.heading || "Laury Dernoncourt — Diététicienne nutritionniste"}</h1>
 
     {bodyHtml && (
       <div class="hero__body" set:html={bodyHtml} />

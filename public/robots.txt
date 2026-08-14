@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Studio Sanity : pas d'indexation
+Disallow: /studio
+Disallow: /studio/
+
+Sitemap: https://www.consultation-dieteticienne.com/sitemap.xml

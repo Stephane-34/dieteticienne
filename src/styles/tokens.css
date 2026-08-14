@@ -1,15 +1,28 @@
 :root {
   /* ── Couleurs ─────────────────────────────────────────────── */
-  --color-vert:        #4a7c59;
-  --color-vert-survol: #3a6448;
-  --color-vert-pale:   #edf4ef;
-  --color-vert-fonce:  #1a3326;
-  --color-creme:       #faf9f6;
-  --color-pierre:      #6b7568;
-  --color-bordure:     #dde8df;
-  --color-texte:       #2d3830;
-  --color-accent:      #c06b50;
-  --color-accent-pale: #fdf0ed;
+  --color-vert:        #8A9E9E;   /* vert-gris eucalyptus, principal — texte blanc dessus */
+  --color-vert-survol: #728787;   /* vert-gris assombri pour hover */
+  --color-vert-pale:   #D9EAE9;   /* turquoise très pâle — fonds secondaires */
+  --color-vert-fonce:  #1F373B;   /* bleu-vert nuit — titres + texte foncé */
+  --color-creme:       #faf9f6;   /* fond principal */
+  --color-pierre:      #6b7568;   /* texte secondaire */
+  --color-bordure:     #e5eeed;   /* bordures assorties au vert-pâle */
+  --color-texte:       #1F373B;   /* texte courant = vert-fonce (contraste optimal) */
+  --color-accent:      #E89B9E;   /* rose terracotta doux — accent principal + bouton RDV */
+  --color-accent-survol: #dc858a; /* rose assombri pour hover */
+  --color-accent-pale: #f9e4e5;   /* fond des blocs accent */
+  --color-jaune:       #EDCE6F;   /* jaune moutarde — accent tertiaire (touches) */
+  --color-jaune-pale:  #fbeecb;   /* fond doux pour badges/tags jaunes */
+
+  /* ── Typographie ──────────────────────────────────────────── */
+  --font-sans:  'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  /* ── Motif décoratif ──────────────────────────────────────── */
+  --decor-image: url('/backgrounds/food-illustration.webp');
+  --decor-size: 900px auto;
+  --decor-veil-creme: rgba(250, 249, 246, 0.93);
+  --decor-veil-white: rgba(255, 255, 255, 0.93);
 
   /* ── Espacements (échelle ×4px) ───────────────────────────── */
   --space-1:  0.25rem;   /*  4px */

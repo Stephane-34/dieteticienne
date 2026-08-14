@@ -17,7 +17,10 @@ export default function CalComEmbed({ calLink }: Props) {
     (async () => {
       const cal = await getCalApi({ namespace: 'rdv' });
       cal('ui', {
-        styles: { branding: { brandColor: '#4a7c59' } },
+        theme: 'light',
+        cssVarsPerTheme: {
+          light: { 'cal-brand': '#8A9E9E' },
+        },
         hideEventTypeDetails: false,
         layout: 'month_view',
       });
@@ -45,8 +48,8 @@ export default function CalComEmbed({ calLink }: Props) {
     <Cal
       namespace="rdv"
       calLink={calLink}
-      style={{ width: '100%', minHeight: '600px' }}
-      config={{ layout: 'month_view' }}
+      style={{ width: '100%', minHeight: '600px', colorScheme: 'light' }}
+      config={{ layout: 'month_view', theme: 'light' }}
     />
   );
 }

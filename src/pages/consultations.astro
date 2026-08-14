@@ -4,56 +4,72 @@ import Container from '../components/ui/Container.astro';
 import Button from '../components/ui/Button.astro';
 import ZonesSection from '../components/sections/ZonesSection.astro';
 import { sanityClient } from 'sanity:client';
-import { pageQuery } from '../lib/sanity.queries';
-import type { SanityPage } from '../lib/types';
+import { consultationsPageQuery } from '../lib/sanity.queries';
+import { resolveIcon } from '../lib/icons';
+import type { ConsultationsPageData } from '../lib/types';
 
-const page: SanityPage = await sanityClient.fetch(pageQuery, { slug: 'consultations' });
+const FALLBACK: ConsultationsPageData = {
+  seoTitle: "Consultations diététiques | Cabinet, en ligne ou à domicile — Laury Dernoncourt",
+  seoDescription: "Consultations diététiques personnalisées à Saint-Drézéry (34), en visio ou à domicile. Bilan initial, suivi, accompagnement TCA et pathologies chroniques.",
+  heroEyebrow: "Consultations diététiques",
+  heroTitle: "Un suivi personnalisé,\nou vous etes.",
+  heroBody: "Chaque consultation se déroule dans un cadre bienveillant et sans jugement. Ensemble, nous définissons des objectifs réalistes et durables, adaptés à votre quotidien.",
+  heroCta1Label: "Prendre rendez-vous", heroCta1Href: "/honoraires",
+  heroCta2Label: "Me contacter", heroCta2Href: "/contact",
+  formatsTitle: "3 façons de consulter",
+  formats: [
+    { label: "Au cabinet", lieu: "Saint-Drézéry (34)", detail: "19 allée de la liberté — cabinet d'ostéopathie", icon: "building" },
+    { label: "En ligne", lieu: "Vidéo ou téléphone", detail: "Depuis chez vous, au même tarif", icon: "video" },
+    { label: "À domicile", lieu: "Rayon ~10 km", detail: "Saint-Drézéry et communes alentour", icon: "map-pin" },
+  ],
+  deroulementTitle: "Comment se déroulent les consultations ?",
+  consultInitiale: {
+    num: "01", title: "Consultation initiale", subtitle: "Environ 1h",
+    description: "On fait connaissance. Je réalise un bilan nutritionnel complet : habitudes alimentaires, histoire avec la nourriture, mode de vie, objectifs. Un moment de dialogue, sans grille préétablie.",
+    items: [
+      "Évaluation des besoins nutritionnels",
+      "Analyse des habitudes et du contexte de vie",
+      "Définition des objectifs ensemble",
+      "Premier plan d'action personnalisé",
+    ],
+  },
+  consultSuivi: {
+    num: "02", title: "Consultations de suivi", subtitle: "Environ 45 min",
+    description: "On avance à votre rythme. Chaque séance est l'occasion d'ajuster, d'approfondir et de construire votre autonomie alimentaire.",
+    items: [
+      "Accompagnement aux courses et organisation des repas au quotidien",
+      "Travail sur l'alimentation émotionnelle et les compulsions",
+      "Reconnexion aux sensations corporelles de faim et de rassasiement",
+      "Gestion des repas en société (restaurants, fêtes, voyages)",
+      "Nombre de séances et périodicité définis ensemble",
+    ],
+  },
+  approcheEyebrow: "Mon engagement",
+  approcheTitle: "Bienveillance & disponibilité",
+  approcheBody: "Partager ses habitudes alimentaires n'est pas anodin. Chaque séance se déroule sans jugement, dans un espace de confiance. L'objectif est de trouver une alimentation qui allie plaisir et santé — et d'y arriver seul·e, sans avoir besoin de moi.",
+  approcheNote: "Je reste disponible entre les séances pour vos questions du quotidien.",
+  approcheQuote: "Pas de régimes. Pas de liste d'aliments interdits. Juste une relation apaisée avec votre assiette.",
+};
 
-const formats = [
-  {
-    label: 'Au cabinet',
-    lieu: 'Saint-Drézéry (34)',
-    detail: '19 allée de la liberté — cabinet d\'ostéopathie',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
-  },
-  {
-    label: 'En ligne',
-    lieu: 'Vidéo ou téléphone',
-    detail: 'Depuis chez vous, au même tarif',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-  },
-  {
-    label: 'À domicile',
-    lieu: 'Rayon ~10 km',
-    detail: 'Saint-Drézéry et communes alentour',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  },
-];
-
-const suiviItems = [
-  "Accompagnement aux courses et organisation des repas au quotidien",
-  "Travail sur l'alimentation émotionnelle et les compulsions",
-  "Reconnexion aux sensations corporelles de faim et de rassasiement",
-  "Gestion des repas en société (restaurants, fêtes, voyages)",
-  "Nombre de séances et périodicité définis ensemble",
-];
+const raw: ConsultationsPageData | null = await sanityClient.fetch(consultationsPageQuery);
+const data: ConsultationsPageData = { ...FALLBACK, ...(raw ?? {}) };
+const formats = data.formats ?? FALLBACK.formats!;
+const initiale = data.consultInitiale ?? FALLBACK.consultInitiale!;
+const suivi = data.consultSuivi ?? FALLBACK.consultSuivi!;
 ---
 
-<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+<BaseLayout title={data.seoTitle} description={data.seoDescription}>
 
   <!-- Hero -->
   <section class="consult-hero">
     <Container size="md">
       <div class="consult-hero__inner">
-        <span class="eyebrow">Consultations diététiques</span>
-        <h1 class="consult-hero__title">Un suivi personnalisé,<br />où vous êtes.</h1>
-        <p class="consult-hero__body">
-          Chaque consultation se déroule dans un cadre bienveillant et sans jugement.
-          Ensemble, nous définissons des objectifs réalistes et durables, adaptés à votre quotidien.
-        </p>
+        <span class="eyebrow">{data.heroEyebrow}</span>
+        <h1 class="consult-hero__title" set:html={data.heroTitle?.replace(/\n/g, '<br/>')} />
+        <p class="consult-hero__body">{data.heroBody}</p>
         <div class="consult-hero__actions">
-          <Button href="/honoraires">Prendre rendez-vous</Button>
-          <a href="/contact" class="btn btn--outline">Me contacter</a>
+          {data.heroCta1Href && <Button href={data.heroCta1Href} variant="rdv">{data.heroCta1Label}</Button>}
+          {data.heroCta2Href && <a href={data.heroCta2Href} class="btn btn--outline">{data.heroCta2Label}</a>}
         </div>
       </div>
     </Container>
@@ -62,11 +78,11 @@ const suiviItems = [
   <!-- Formats -->
   <section class="section section--sm section--white">
     <Container>
-      <h2 class="section-heading formats__heading">3 façons de consulter</h2>
+      <h2 class="section-heading formats__heading">{data.formatsTitle}</h2>
       <div class="formats__grid">
         {formats.map((f) => (
           <div class="card card--interactive format-card">
-            <div class="icon-box format-card__icon" set:html={f.icon} />
+            <div class="icon-box format-card__icon" set:html={resolveIcon(f.icon)} />
             <div>
               <p class="format-card__label">{f.label}</p>
               <p class="format-card__lieu">{f.lieu}</p>
@@ -81,44 +97,33 @@ const suiviItems = [
   <!-- Déroulement -->
   <section class="section section--sm section--pale section--bordered-y">
     <Container>
-      <h2 class="section-heading deroulement__heading">Comment se déroulent les consultations ?</h2>
+      <h2 class="section-heading deroulement__heading">{data.deroulementTitle}</h2>
       <div class="deroulement__grid">
 
-        <!-- Consultation initiale -->
         <div class="card consultation-card">
           <div class="consultation-card__header consultation-card__header--initiale">
-            <span class="consultation-card__num">01</span>
-            <h3 class="consultation-card__title">Consultation initiale</h3>
-            <p class="consultation-card__subtitle">Environ 1h</p>
+            <span class="consultation-card__num">{initiale.num}</span>
+            <h3 class="consultation-card__title">{initiale.title}</h3>
+            <p class="consultation-card__subtitle">{initiale.subtitle}</p>
           </div>
           <div class="consultation-card__body">
-            <p class="consultation-card__desc">
-              On fait connaissance. Je réalise un bilan nutritionnel complet : habitudes alimentaires,
-              histoire avec la nourriture, mode de vie, objectifs. Un moment de dialogue, sans grille préétablie.
-            </p>
+            <p class="consultation-card__desc">{initiale.description}</p>
             <ul class="consultation-card__list">
-              <li>Évaluation des besoins nutritionnels</li>
-              <li>Analyse des habitudes et du contexte de vie</li>
-              <li>Définition des objectifs ensemble</li>
-              <li>Premier plan d'action personnalisé</li>
+              {(initiale.items ?? []).map((item) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
 
-        <!-- Consultations de suivi -->
         <div class="card consultation-card">
           <div class="consultation-card__header consultation-card__header--suivi">
-            <span class="consultation-card__num">02</span>
-            <h3 class="consultation-card__title">Consultations de suivi</h3>
-            <p class="consultation-card__subtitle">Environ 45 min</p>
+            <span class="consultation-card__num">{suivi.num}</span>
+            <h3 class="consultation-card__title">{suivi.title}</h3>
+            <p class="consultation-card__subtitle">{suivi.subtitle}</p>
           </div>
           <div class="consultation-card__body">
-            <p class="consultation-card__desc">
-              On avance à votre rythme. Chaque séance est l'occasion d'ajuster, d'approfondir
-              et de construire votre autonomie alimentaire.
-            </p>
+            <p class="consultation-card__desc">{suivi.description}</p>
             <ul class="consultation-card__list">
-              {suiviItems.map((item) => <li>{item}</li>)}
+              {(suivi.items ?? []).map((item) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -132,25 +137,17 @@ const suiviItems = [
     <Container size="md">
       <div class="approche-callout">
         <div class="approche-callout__left">
-          <span class="eyebrow">Mon engagement</span>
-          <h2 class="approche-callout__title">Bienveillance & disponibilité</h2>
-          <p class="approche-callout__body">
-            Partager ses habitudes alimentaires n'est pas anodin. Chaque séance se déroule
-            sans jugement, dans un espace de confiance. L'objectif est de trouver une alimentation
-            qui allie plaisir et santé — et d'y arriver seul·e, sans avoir besoin de moi.
-          </p>
-          <p class="approche-callout__note">
-            Je reste disponible entre les séances pour vos questions du quotidien.
-          </p>
+          <span class="eyebrow">{data.approcheEyebrow}</span>
+          <h2 class="approche-callout__title">{data.approcheTitle}</h2>
+          <p class="approche-callout__body">{data.approcheBody}</p>
+          <p class="approche-callout__note">{data.approcheNote}</p>
         </div>
         <div class="approche-callout__right">
           <figure class="approche-callout__quote">
             <svg class="approche-callout__quote-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11.3 5.4C9.3 6.3 8 8.1 8 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8zm8 0C17.3 6.3 16 8.1 16 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8z"/>
             </svg>
-            <blockquote class="approche-callout__blockquote">
-              Pas de régimes. Pas de liste d'aliments interdits. Juste une relation apaisée avec votre assiette.
-            </blockquote>
+            <blockquote class="approche-callout__blockquote">{data.approcheQuote}</blockquote>
           </figure>
         </div>
       </div>
@@ -300,11 +297,13 @@ const suiviItems = [
 
   .consultation-card__num {
     display: block;
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    color: rgb(192 107 80 / 0.4);
+    font-family: var(--font-serif);
+    font-size: var(--text-4xl);
+    font-weight: 600;
+    color: var(--color-jaune);
     line-height: 1;
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.02em;
   }
 
   .consultation-card__title {

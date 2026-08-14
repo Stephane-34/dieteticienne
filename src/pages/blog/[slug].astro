@@ -18,7 +18,13 @@ const date = post?.publishedAt
   : '';
 ---
 
-<BaseLayout title={post?.seoTitle ?? post?.title} description={post?.seoDescription}>
+<BaseLayout
+  title={post?.seoTitle ?? `${post?.title} | Blog nutrition — Laury Dernoncourt`}
+  description={post?.seoDescription ?? post?.excerpt ?? `Article de nutrition par Laury Dernoncourt, diététicienne nutritionniste.`}
+  image={post?.mainImage?.asset?.url}
+  type="article"
+  publishedAt={post?.publishedAt}
+>
   <article class="article">
 
     <a href="/blog" class="link-vert article__back">← Retour au blog</a>
@@ -31,7 +37,7 @@ const date = post?.publishedAt
       </div>
     )}
 
-    <h1 class="article__title">{post?.title}</h1>
+    <h1 class="article__title">{post?.title ?? "Article"}</h1>
     {date && <time class="article__date">{date}</time>}
 
     {post?.mainImage?.asset?.url && (

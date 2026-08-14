@@ -1,64 +1,65 @@
 ---
 import Container from '../ui/Container.astro';
+import { sanityClient } from 'sanity:client';
+import { pourQuiQuery } from '../../lib/sanity.queries';
+import { resolveIcon } from '../../lib/icons';
+import type { PourQuiSectionData } from '../../lib/types';
 
-const categories = [
-  {
-    label: 'Troubles du Comportement Alimentaire',
-    desc: 'Anorexie, boulimie, hyperphagie, orthorexie — accompagnement doux et sans jugement.',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26C17.81 13.47 19 11.38 19 9c0-3.87-3.13-7-7-7z"/><path d="M9 21h6M10 17v4M14 17v4"/></svg>`,
-  },
-  {
-    label: 'Perte et prise de poids',
-    desc: 'Retrouver un poids de forme durable, sans régimes restrictifs ni frustration.',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/><circle cx="12" cy="19" r="2"/></svg>`,
-  },
-  {
-    label: 'Pathologies chroniques',
-    desc: 'Diabète, maladies cardio-vasculaires, insuffisance rénale, cancer, hypertension.',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
-  },
-  {
-    label: 'Alimentation des jeunes enfants',
-    desc: 'Diversification alimentaire, allergies, sélectivité et néophobie alimentaire.',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M9 14H7a4 4 0 0 0-4 4v1h18v-1a4 4 0 0 0-4-4h-2"/><path d="M12 10v4"/></svg>`,
-  },
-  {
-    label: 'Femme enceinte et allaitante',
-    desc: "Nutrition adaptée pendant la grossesse et l'allaitement pour maman et bébé.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7c-2 3-2 5-2 7 0 2.5 1 4 2 5"/><path d="M10 12c-3 1-4 3-4 5h12c0-2-1-4-4-5"/></svg>`,
-  },
-  {
-    label: 'Troubles gastro-intestinaux',
-    desc: "Syndrome de l'intestin irritable, MICI, reflux gastrique, constipation.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>`,
-  },
-];
+// Fallback (valeurs d'origine si Sanity vide)
+const FALLBACK: PourQuiSectionData = {
+  heading: 'Pour qui ?',
+  intro: "Je vous accompagne quelle que soit votre situation. Voici quelques motifs fréquents de consultation.",
+  items: [
+    { title: 'Troubles du Comportement Alimentaire', description: 'Anorexie, boulimie, hyperphagie, orthorexie — accompagnement doux et sans jugement.', icon: 'lightbulb' },
+    { title: 'Perte et prise de poids', description: 'Retrouver un poids de forme durable, sans régimes restrictifs ni frustration.', icon: 'arrow-up' },
+    { title: 'Pathologies chroniques', description: 'Diabète, maladies cardio-vasculaires, insuffisance rénale, cancer, hypertension.', icon: 'activity' },
+    { title: 'Alimentation des jeunes enfants', description: 'Diversification alimentaire, allergies, sélectivité et néophobie alimentaire.', icon: 'child' },
+    { title: 'Femme enceinte et allaitante', description: "Nutrition adaptée pendant la grossesse et l'allaitement pour maman et bébé.", icon: 'pregnant' },
+    { title: 'Troubles gastro-intestinaux', description: "Syndrome de l'intestin irritable, MICI, reflux gastrique, constipation.", icon: 'location' },
+  ],
+  footerText: "Vous ne vous reconnaissez pas dans ces situations&nbsp;?",
+  footerLinkLabel: 'Contactez-moi',
+  footerLinkHref: '/contact',
+};
+
+const raw: PourQuiSectionData | null = await sanityClient.fetch(pourQuiQuery);
+const data: PourQuiSectionData = {
+  heading: raw?.heading ?? FALLBACK.heading,
+  intro: raw?.intro ?? FALLBACK.intro,
+  items: raw?.items && raw.items.length > 0 ? raw.items : FALLBACK.items,
+  footerText: raw?.footerText ?? FALLBACK.footerText,
+  footerLinkLabel: raw?.footerLinkLabel ?? FALLBACK.footerLinkLabel,
+  footerLinkHref: raw?.footerLinkHref ?? FALLBACK.footerLinkHref,
+};
+
 ---
 
 <section class="section section--sm section--creme">
   <Container>
     <div class="pour-qui__header">
-      <h2 class="section-heading">Pour qui ?</h2>
-      <p class="pour-qui__intro">
-        Je vous accompagne quelle que soit votre situation. Voici quelques motifs fréquents de consultation.
-      </p>
+      <h2 class="section-heading">{data.heading}</h2>
+      <p class="pour-qui__intro">{data.intro}</p>
     </div>
 
     <ul class="pour-qui__grid">
-      {categories.map((cat) => (
+      {data.items!.map((item) => (
         <li class="card card--interactive pour-qui__item">
-          <div class="icon-box" set:html={cat.icon} />
+          <div class="icon-box" set:html={resolveIcon(item.icon)} />
           <div>
-            <p class="pour-qui__item-title">{cat.label}</p>
-            <p class="pour-qui__item-desc">{cat.desc}</p>
+            <p class="pour-qui__item-title">{item.title}</p>
+            <p class="pour-qui__item-desc">{item.description}</p>
           </div>
         </li>
       ))}
     </ul>
 
     <p class="pour-qui__footer">
-      Vous ne vous reconnaissez pas dans ces situations ?
-      <a href="/contact" class="link-vert">Contactez-moi</a>, chaque parcours est unique.
+      <span set:html={data.footerText} />
+      {data.footerLinkHref && data.footerLinkLabel && (
+        <>
+          {' '}<a href={data.footerLinkHref} class="link-vert">{data.footerLinkLabel}</a>, chaque parcours est unique.
+        </>
+      )}
     </p>
   </Container>
 </section>

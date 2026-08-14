@@ -3,60 +3,57 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import { sanityClient } from 'sanity:client';
-import { pageQuery } from '../lib/sanity.queries';
-import type { SanityPage } from '../lib/types';
+import { quiSuisJePageQuery } from '../lib/sanity.queries';
+import { resolveIcon } from '../lib/icons';
+import type { QuiSuisJePageData } from '../lib/types';
 
-const page: SanityPage = await sanityClient.fetch(pageQuery, { slug: 'qui-suis-je' });
+const FALLBACK: QuiSuisJePageData = {
+  seoTitle: "Qui suis-je | Laury Dernoncourt — Diététicienne nutritionniste",
+  seoDescription: "Laury Dernoncourt, diététicienne nutritionniste à Saint-Drézéry (34). Formation, parcours, valeurs et approche bienveillante centrée sur la personne.",
+  introEyebrow: "À propos",
+  introName: "Laury Dernoncourt",
+  introRole: "Diététicienne nutritionniste — Saint-Drézéry (34)",
+  introBio: "Après 10 années dans la formation professionnelle, j'ai souhaité remettre l'humain au cœur de mon métier. La nutrition est devenue une évidence : accompagner les gens sans jugement, sans régimes, vers une relation apaisée avec l'alimentation.",
+  introBadge: "Professionnelle de santé · N° ADELI 349505487",
+  valeursTitle: "Mon approche",
+  valeurs: [
+    { titre: 'Sans régimes restrictifs', texte: "Pas de privation, pas de listes d'aliments interdits. L'objectif est de retrouver le plaisir de manger.", icon: 'smile' },
+    { titre: 'Bienveillance & écoute', texte: 'Chaque séance se déroule sans jugement. Partager ses habitudes alimentaires demande de la confiance.', icon: 'heart' },
+    { titre: 'Autonomie alimentaire', texte: "L'objectif final est que vous n'ayez plus besoin de moi — manger sainement sans y réfléchir.", icon: 'star' },
+  ],
+  comparisonTitle: "Diététicienne ou nutritionniste ?",
+  comparisonDietTitle: "Diététicien(ne) ✓",
+  comparisonDietText: "Professionnel de santé réglementé, titulaire d'un BTS en diététique, inscrit auprès de l'Agence Régionale de Santé. Compétences cliniques validées par l'État.",
+  comparisonNutriTitle: "Nutritionniste",
+  comparisonNutriText: "Titre non réglementé en France. N'importe qui peut se déclarer « nutritionniste » sans formation validée. Préférez toujours un diététicien inscrit à l'ARS.",
+  formationsTitle: "Diplômes & formations",
+  formations: [
+    'BTS Diététique',
+    'Diplôme Universitaire Troubles du Comportement Alimentaire (DIU TCA — 2024-25)',
+    'Certificat ETP — Éducation Thérapeutique du Patient',
+    'Formation alimentation en pleine conscience',
+    "Formation régime pauvre en FODMAPs (Syndrome de l'Intestin Irritable)",
+    "Formation thérapie d'acceptation et d'engagement (ACT) — gestion du poids",
+  ],
+  engagementsTitle: "Engagements professionnels",
+  engagements: [
+    { titre: 'Agence Régionale de Santé', detail: "Inscrite à l'ARS — numéro ADELI 349505487", icon: 'shield-check' },
+    { titre: 'Université de Montpellier', detail: 'Coordinatrice des actions de prévention — Médecine préventive', icon: 'graduation' },
+    { titre: 'Association MIAMUSE', detail: 'Interventions nutrition en milieu scolaire et collectivités', icon: 'users' },
+  ],
+  engagementsCtaLabel: "Prendre contact",
+  engagementsCtaHref: "/contact",
+};
 
-const formations = [
-  'BTS Diététique',
-  'Diplôme Universitaire Troubles du Comportement Alimentaire (DIU TCA — 2024-25)',
-  'Certificat ETP — Éducation Thérapeutique du Patient',
-  'Formation alimentation en pleine conscience',
-  "Formation régime pauvre en FODMAPs (Syndrome de l'Intestin Irritable)",
-  "Formation thérapie d'acceptation et d'engagement (ACT) — gestion du poids",
-];
-
-const valeurs = [
-  {
-    titre: 'Sans régimes restrictifs',
-    texte: "Pas de privation, pas de listes d'aliments interdits. L'objectif est de retrouver le plaisir de manger.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21.7C5.4 21.7 2 17.4 2 12S5.4 2.3 12 2.3 22 6.6 22 12s-3.4 9.7-10 9.7z"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>`,
-  },
-  {
-    titre: 'Bienveillance & écoute',
-    texte: 'Chaque séance se déroule sans jugement. Partager ses habitudes alimentaires demande de la confiance.',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
-  },
-  {
-    titre: 'Autonomie alimentaire',
-    texte: "L'objectif final est que vous n'ayez plus besoin de moi — manger sainement sans y réfléchir.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`,
-  },
-];
-
-const accreditations = [
-  {
-    titre: 'Agence Régionale de Santé',
-    detail: "Inscrite à l'ARS — numéro ADELI 349505487",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
-  },
-  {
-    titre: 'Université de Montpellier',
-    detail: 'Coordinatrice des actions de prévention — Médecine préventive',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`,
-  },
-  {
-    titre: 'Association MIAMUSE',
-    detail: 'Interventions nutrition en milieu scolaire et collectivités',
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
-  },
-];
-
-const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
+const raw: QuiSuisJePageData | null = await sanityClient.fetch(quiSuisJePageQuery);
+const data: QuiSuisJePageData = { ...FALLBACK, ...(raw ?? {}) };
+const valeurs = data.valeurs ?? FALLBACK.valeurs!;
+const formations = data.formations ?? FALLBACK.formations!;
+const engagements = data.engagements ?? FALLBACK.engagements!;
+const photoUrl = data.introPhoto?.asset?.url ?? null;
 ---
 
-<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+<BaseLayout title={data.seoTitle} description={data.seoDescription}>
 
   <!-- Intro -->
   <section class="section section--sm section--pale">
@@ -64,11 +61,7 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
       <div class="intro">
         <div class="intro__photo">
           {photoUrl ? (
-            <img
-              src={photoUrl}
-              alt="Laury Dernoncourt, diététicienne"
-              class="intro__img"
-            />
+            <img src={photoUrl} alt={data.introName ?? "Diététicienne"} class="intro__img" />
           ) : (
             <div class="intro__img-placeholder">
               <svg class="intro__img-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -79,18 +72,16 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
         </div>
 
         <div class="intro__body">
-          <span class="eyebrow">À propos</span>
-          <h1 class="intro__name">Laury Dernoncourt</h1>
-          <p class="intro__role">Diététicienne nutritionniste — Saint-Drézéry (34)</p>
-          <p class="intro__bio">
-            Après 10 années dans la formation professionnelle, j'ai souhaité remettre l'humain au cœur de mon métier.
-            La nutrition est devenue une évidence : accompagner les gens sans jugement, sans régimes, vers une relation
-            apaisée avec l'alimentation.
-          </p>
-          <div class="pill">
-            <span class="pill__dot"></span>
-            Professionnelle de santé · N° ADELI&nbsp;349505487
-          </div>
+          <span class="eyebrow">{data.introEyebrow}</span>
+          <h1 class="intro__name">{data.introName}</h1>
+          <p class="intro__role">{data.introRole}</p>
+          <p class="intro__bio">{data.introBio}</p>
+          {data.introBadge && (
+            <div class="pill">
+              <span class="pill__dot"></span>
+              {data.introBadge}
+            </div>
+          )}
         </div>
       </div>
     </Container>
@@ -99,11 +90,11 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
   <!-- Valeurs -->
   <section class="section section--sm section--white section--border-bottom">
     <Container>
-      <h2 class="section-heading valeurs__heading">Mon approche</h2>
+      <h2 class="section-heading valeurs__heading">{data.valeursTitle}</h2>
       <div class="valeurs__grid">
         {valeurs.map((v) => (
           <div class="card--pale valeur-card">
-            <div class="icon-box" set:html={v.icon} />
+            <div class="icon-box" set:html={resolveIcon(v.icon)} />
             <div>
               <p class="valeur-card__titre">{v.titre}</p>
               <p class="valeur-card__texte">{v.texte}</p>
@@ -117,21 +108,15 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
   <!-- Diététicienne vs nutritionniste -->
   <section class="section section--sm">
     <Container size="md">
-      <h2 class="section-heading comparison__heading">Diététicienne ou nutritionniste ?</h2>
+      <h2 class="section-heading comparison__heading">{data.comparisonTitle}</h2>
       <div class="comparison__grid">
         <div class="card--pale comparison__card comparison__card--vert">
-          <p class="comparison__card-title">Diététicien(ne) ✓</p>
-          <p class="comparison__card-text">
-            Professionnel de santé réglementé, titulaire d'un BTS en diététique,
-            inscrit auprès de l'Agence Régionale de Santé. Compétences cliniques validées par l'État.
-          </p>
+          <p class="comparison__card-title">{data.comparisonDietTitle}</p>
+          <p class="comparison__card-text">{data.comparisonDietText}</p>
         </div>
         <div class="card comparison__card">
-          <p class="comparison__card-title comparison__card-title--muted">Nutritionniste</p>
-          <p class="comparison__card-text comparison__card-text--muted">
-            Titre non réglementé en France. N'importe qui peut se déclarer
-            « nutritionniste » sans formation validée. Préférez toujours un diététicien inscrit à l'ARS.
-          </p>
+          <p class="comparison__card-title comparison__card-title--muted">{data.comparisonNutriTitle}</p>
+          <p class="comparison__card-text comparison__card-text--muted">{data.comparisonNutriText}</p>
         </div>
       </div>
     </Container>
@@ -140,7 +125,7 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
   <!-- Formations -->
   <section class="section section--sm section--pale section--bordered-y">
     <Container size="md">
-      <h2 class="section-heading formations__heading">Diplômes & formations</h2>
+      <h2 class="section-heading formations__heading">{data.formationsTitle}</h2>
       <ul class="checklist">
         {formations.map((f) => (
           <li class="checklist__item">
@@ -159,11 +144,11 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
   <!-- Engagements professionnels -->
   <section class="section section--sm">
     <Container size="md">
-      <h2 class="section-heading engagements__heading">Engagements professionnels</h2>
+      <h2 class="section-heading engagements__heading">{data.engagementsTitle}</h2>
       <div class="engagements__list">
-        {accreditations.map((a) => (
+        {engagements.map((a) => (
           <div class="card card--shadow engagement">
-            <div class="icon-box icon-box--sm" set:html={a.icon} />
+            <div class="icon-box icon-box--sm" set:html={resolveIcon(a.icon)} />
             <div>
               <p class="engagement__titre">{a.titre}</p>
               <p class="engagement__detail">{a.detail}</p>
@@ -171,9 +156,11 @@ const photoUrl = page?.sections?.[0]?.image?.asset?.url ?? null;
           </div>
         ))}
       </div>
-      <div class="engagements__cta">
-        <Button href="/contact">Prendre contact</Button>
-      </div>
+      {data.engagementsCtaHref && (
+        <div class="engagements__cta">
+          <Button href={data.engagementsCtaHref}>{data.engagementsCtaLabel}</Button>
+        </div>
+      )}
     </Container>
   </section>
 

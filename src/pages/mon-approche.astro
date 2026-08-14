@@ -1,69 +1,54 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/ui/Container.astro';
+import { sanityClient } from 'sanity:client';
+import { monApprochePageQuery } from '../lib/sanity.queries';
+import { resolveIcon } from '../lib/icons';
+import type { MonApprochePageData } from '../lib/types';
 
-const etapes = [
-  {
-    num: '01',
-    titre: 'Bilan initial',
-    texte: "On fait connaissance. On explore vos habitudes alimentaires, votre histoire avec la nourriture, votre mode de vie — sans jugement, sans grille préétablie.",
-  },
-  {
-    num: '02',
-    titre: 'Objectifs co-construits',
-    texte: "Pas d'objectif imposé. On définit ensemble ce qui est réaliste, souhaitable, et surtout compatible avec votre quotidien réel.",
-  },
-  {
-    num: '03',
-    titre: 'Accompagnement pratique',
-    texte: "Des outils concrets : organisation des repas, lecture des étiquettes, gestion des situations sociales (restos, fêtes, voyages).",
-  },
-  {
-    num: '04',
-    titre: "Vers l'autonomie",
-    texte: "L'objectif final est que vous n'ayez plus besoin de moi. Vous mangez bien naturellement, sans calcul ni privation.",
-  },
-];
+const FALLBACK: MonApprochePageData = {
+  seoTitle: "Mon approche | Laury Dernoncourt — Diététicienne",
+  seoDescription: "Découvrez l'approche de Laury Dernoncourt : sans régimes restrictifs, basée sur les sensations corporelles et le plaisir de manger. Diététicienne à Saint-Drézéry (34).",
+  introEyebrow: "Mon approche",
+  introTitle: "Manger bien sans se priver.\nDurablement.",
+  introBody: "Je ne crois pas aux régimes. Je crois en une alimentation qui vous ressemble, qui respecte vos goûts, votre rythme de vie et vos signaux corporels.",
+  principesTitle: "Ce en quoi je crois",
+  principes: [
+    { titre: 'Écoute des sensations', texte: "Faim, rassasiement, satiété — apprendre à reconnaître et respecter ces signaux plutôt que de suivre un plan rigide.", icon: 'info-circle' },
+    { titre: 'Plaisir de manger', texte: "Aucun aliment n'est interdit. La restriction engendre la frustration et les compulsions. Le plaisir est une composante essentielle de la santé.", icon: 'utensils' },
+    { titre: 'Sans régimes restrictifs', texte: "Les régimes fonctionnent à court terme et échouent à long terme. Mon approche vise un changement durable, ancré dans vos préférences.", icon: 'x-cross' },
+    { titre: 'Collaboration pluridisciplinaire', texte: "Pour les TCA et certaines pathologies, je travaille en lien avec d'autres professionnels de santé (médecins, psychologues, ostéopathes).", icon: 'users' },
+  ],
+  etapesTitle: "Comment ça se passe ?",
+  etapes: [
+    { num: '01', titre: 'Bilan initial', texte: "On fait connaissance. On explore vos habitudes alimentaires, votre histoire avec la nourriture, votre mode de vie — sans jugement, sans grille préétablie." },
+    { num: '02', titre: 'Objectifs co-construits', texte: "Pas d'objectif imposé. On définit ensemble ce qui est réaliste, souhaitable, et surtout compatible avec votre quotidien réel." },
+    { num: '03', titre: 'Accompagnement pratique', texte: "Des outils concrets : organisation des repas, lecture des étiquettes, gestion des situations sociales (restos, fêtes, voyages)." },
+    { num: '04', titre: "Vers l'autonomie", texte: "L'objectif final est que vous n'ayez plus besoin de moi. Vous mangez bien naturellement, sans calcul ni privation." },
+  ],
+  citation: `"Disponibilité entre les séances pour les questions pratiques du quotidien. Chaque séance se déroule en toute bienveillance, sans jugement."`,
+  citationAuteur: 'Laury Dernoncourt, diététicienne',
+  ctaSubtitle: "Envie d'en discuter ?",
+  ctaTitle: "Prenons rendez-vous.",
+  ctaButton1Label: "Prendre rendez-vous", ctaButton1Href: "/honoraires",
+  ctaButton2Label: "Me contacter", ctaButton2Href: "/contact",
+};
 
-const principes = [
-  {
-    titre: 'Écoute des sensations',
-    texte: "Faim, rassasiement, satiété — apprendre à reconnaître et respecter ces signaux plutôt que de suivre un plan rigide.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>`,
-  },
-  {
-    titre: 'Plaisir de manger',
-    texte: "Aucun aliment n'est interdit. La restriction engendre la frustration et les compulsions. Le plaisir est une composante essentielle de la santé.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
-  },
-  {
-    titre: 'Sans régimes restrictifs',
-    texte: "Les régimes fonctionnent à court terme et échouent à long terme. Mon approche vise un changement durable, ancré dans vos préférences.",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`,
-  },
-  {
-    titre: 'Collaboration pluridisciplinaire',
-    texte: "Pour les TCA et certaines pathologies, je travaille en lien avec d'autres professionnels de santé (médecins, psychologues, ostéopathes).",
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  },
-];
+const raw: MonApprochePageData | null = await sanityClient.fetch(monApprochePageQuery);
+const data: MonApprochePageData = { ...FALLBACK, ...(raw ?? {}) };
+const etapes = data.etapes ?? FALLBACK.etapes!;
+const principes = data.principes ?? FALLBACK.principes!;
 ---
 
-<BaseLayout
-  title="Mon approche | Laury Dernoncourt — Diététicienne"
-  description="Découvrez l'approche de Laury Dernoncourt : sans régimes restrictifs, basée sur les sensations corporelles et le plaisir de manger. Diététicienne à Saint-Drézéry (34)."
->
+<BaseLayout title={data.seoTitle} description={data.seoDescription}>
 
   <!-- Intro -->
   <section class="section section--sm section--pale section--border-bottom">
     <Container size="md">
       <div class="approche-intro">
-        <span class="eyebrow">Mon approche</span>
-        <h1 class="approche-intro__title">Manger bien sans se priver.<br />Durablement.</h1>
-        <p class="approche-intro__body">
-          Je ne crois pas aux régimes. Je crois en une alimentation qui vous ressemble,
-          qui respecte vos goûts, votre rythme de vie et vos signaux corporels.
-        </p>
+        <span class="eyebrow">{data.introEyebrow}</span>
+        <h1 class="approche-intro__title" set:html={data.introTitle?.replace(/\n/g, '<br/>')} />
+        <p class="approche-intro__body">{data.introBody}</p>
       </div>
     </Container>
   </section>
@@ -71,11 +56,11 @@ const principes = [
   <!-- Principes -->
   <section class="section section--sm section--white">
     <Container>
-      <h2 class="section-heading principes__heading">Ce en quoi je crois</h2>
+      <h2 class="section-heading principes__heading">{data.principesTitle}</h2>
       <div class="principes__grid">
         {principes.map((p) => (
           <div class="card principe">
-            <div class="icon-box" set:html={p.icon} />
+            <div class="icon-box" set:html={resolveIcon(p.icon)} />
             <div>
               <p class="principe__titre">{p.titre}</p>
               <p class="principe__texte">{p.texte}</p>
@@ -89,7 +74,7 @@ const principes = [
   <!-- Étapes -->
   <section class="section section--sm section--pale section--bordered-y">
     <Container size="md">
-      <h2 class="section-heading etapes__heading">Comment ça se passe ?</h2>
+      <h2 class="section-heading etapes__heading">{data.etapesTitle}</h2>
       <div class="etapes__list">
         {etapes.map((e) => (
           <div class="card card--shadow etape">
@@ -111,22 +96,19 @@ const principes = [
         <svg class="citation__quote" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M11.3 5.4C9.3 6.3 8 8.1 8 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8zm8 0C17.3 6.3 16 8.1 16 10.3v8.3h6V10h-3.2c0-1.2.7-2.2 2-2.8l-1.5-1.8z"/>
         </svg>
-        <blockquote class="citation__texte">
-          "Disponibilité entre les séances pour les questions pratiques du quotidien.
-          Chaque séance se déroule en toute bienveillance, sans jugement."
-        </blockquote>
-        <figcaption class="citation__auteur">Laury Dernoncourt, diététicienne</figcaption>
+        <blockquote class="citation__texte">{data.citation}</blockquote>
+        <figcaption class="citation__auteur">{data.citationAuteur}</figcaption>
       </figure>
     </Container>
   </section>
 
   <!-- CTA -->
   <div class="cta-banner">
-    <p class="cta-banner__subtitle">Envie d'en discuter ?</p>
-    <h2 class="cta-banner__title">Prenons rendez-vous.</h2>
+    <p class="cta-banner__subtitle">{data.ctaSubtitle}</p>
+    <h2 class="cta-banner__title">{data.ctaTitle}</h2>
     <div class="cta-banner__actions">
-      <a href="/honoraires" class="btn btn--white">Prendre rendez-vous</a>
-      <a href="/contact" class="btn btn--ghost">Me contacter</a>
+      {data.ctaButton1Href && <a href={data.ctaButton1Href} class="btn btn--white">{data.ctaButton1Label}</a>}
+      {data.ctaButton2Href && <a href={data.ctaButton2Href} class="btn btn--ghost">{data.ctaButton2Label}</a>}
     </div>
   </div>
 
@@ -213,13 +195,15 @@ const principes = [
   }
 
   .etape__num {
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    color: rgb(192 107 80 / 0.35);
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    color: var(--color-jaune);
     line-height: 1;
     flex-shrink: 0;
-    width: 2rem;
+    width: 2.5rem;
     text-align: right;
+    letter-spacing: -0.02em;
   }
 
   .etape__titre {

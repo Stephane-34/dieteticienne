@@ -13,7 +13,10 @@ const page: SanityPage | null = await sanityClient.fetch(pageQuery, { slug: 'acc
 const [hero, ...restSections] = page?.sections ?? [];
 ---
 
-<BaseLayout title={page?.seoTitle} description={page?.seoDescription}>
+<BaseLayout
+  title={page?.seoTitle ?? "Laury Dernoncourt | Diététicienne nutritionniste — Saint-Drézéry (34)"}
+  description={page?.seoDescription ?? "Diététicienne nutritionniste à Saint-Drézéry (34) et en ligne. Approche bienveillante, sans régimes restrictifs. Perte de poids, TCA, pathologies chroniques, prévention."}
+>
   {!page && (
     <div class="page-fallback">
       <p>Page non créée dans Sanity. Rendez-vous sur <a href="/studio" class="link-vert">/studio</a> pour créer la page "accueil".</p>
