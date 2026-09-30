@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Cal, { getCalApi } from '@calcom/embed-react';
 
 interface Props {
@@ -8,8 +8,6 @@ interface Props {
 const PLACEHOLDER = 'laury-dernoncourt/consultation';
 
 export default function CalComEmbed({ calLink }: Props) {
-  const [ready, setReady] = useState(false);
-
   const isConfigured = calLink && calLink !== PLACEHOLDER;
 
   useEffect(() => {
@@ -20,11 +18,11 @@ export default function CalComEmbed({ calLink }: Props) {
         theme: 'light',
         cssVarsPerTheme: {
           light: { 'cal-brand': '#8A9E9E' },
+          dark: { 'cal-brand': '#8A9E9E' },
         },
         hideEventTypeDetails: false,
         layout: 'month_view',
       });
-      setReady(true);
     })();
   }, [calLink, isConfigured]);
 

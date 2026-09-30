@@ -11,7 +11,7 @@ interface Props {
 const {
   title = 'Laury Dernoncourt | Diététicienne nutritionniste — Saint-Drézéry (34)',
   description = "Laury Dernoncourt, diététicienne nutritionniste à Saint-Drézéry (34). Suivi personnalisé, perte de poids, TCA, pathologies chroniques. Cabinet, en ligne ou à domicile.",
-  image = '/og-image.svg',
+  image = '/og-image.png',
   type = 'website',
   publishedAt,
   noindex = false,
@@ -42,8 +42,8 @@ const localBusiness = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 43.7167,
-    longitude: 4.0333,
+    latitude: 43.7275,
+    longitude: 3.9814,
   },
   areaServed: [
     { '@type': 'City', name: 'Saint-Drézéry' },
@@ -70,7 +70,7 @@ const article = type === 'article' && publishedAt
       publisher: {
         '@type': 'Organization',
         name: 'Laury Dernoncourt — Diététicienne',
-        logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', siteUrl).href },
+        logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', siteUrl).href },
       },
       mainEntityOfPage: canonical,
     }
@@ -81,7 +81,7 @@ const article = type === 'article' && publishedAt
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
-<meta name="theme-color" content="#4a7c59" />
+<meta name="theme-color" content="#8A9E9E" />
 
 <!-- Open Graph -->
 <meta property="og:title" content={title} />
@@ -93,6 +93,7 @@ const article = type === 'article' && publishedAt
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:alt" content={title} />
 {publishedAt && <meta property="article:published_time" content={publishedAt} />}
 
