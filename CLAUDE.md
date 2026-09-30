@@ -76,6 +76,34 @@ Toutes les pages sont administrables via Sanity Studio (`/studio`). Chaque page 
 
 **Icônes :** centralisées dans `src/lib/icons.ts` (`ICONS`, `ICON_OPTIONS`, `resolveIcon`). Ajouter une nouvelle icône → l'ajouter à `ICONS`, `ICON_OPTIONS`, et proposer sa clé dans le dropdown du schéma qui l'utilise.
 
+## Déploiement et mise en ligne
+
+Le site est déployé sur Vercel, connecté au dépôt GitHub. **Il n'est pas encore
+sur son domaine définitif** : `consultation-dieteticienne.com` sert toujours
+l'ancien site Wix. La phase actuelle est une préproduction sur `*.vercel.app`.
+
+**Contenu statique = rebuild obligatoire.** `output: 'static'` : les pages sont
+générées au build. Une modification de Laury dans le Studio n'apparaît sur le
+site qu'après un nouveau déploiement. C'est le rôle du Deploy Hook Vercel
+(Settings → Git) appelé par un webhook Sanity. Si Laury signale que « ça ne se
+met pas à jour », vérifier ce chaînage avant tout le reste.
+
+**Non-indexation pendant les tests.** Deux garde-fous, à retirer *ensemble* le
+jour de la bascule :
+1. la variable d'environnement `PUBLIC_NOINDEX=true` sur Vercel — elle force
+   `<meta name="robots" content="noindex, nofollow">` sur toutes les pages
+   (cf. `src/components/layout/SEO.astro`) ;
+2. le header `X-Robots-Tag` dans `vercel.json` — supprimer le bloc `headers`.
+
+Les URLs canoniques pointent déjà vers `https://www.consultation-dieteticienne.com`,
+y compris en préproduction : c'est volontaire, ça évite toute fuite de référencement
+vers l'URL de test.
+
+**Checklist de bascule** (le jour J, dans cet ordre) : retirer `PUBLIC_NOINDEX` →
+retirer le bloc `headers` de `vercel.json` → ajouter le domaine dans Vercel →
+basculer les DNS → vérifier `curl -I` (plus de `X-Robots-Tag`) et le rendu de
+`/sitemap.xml` → résilier Wix une fois le nouveau site confirmé en ligne.
+
 ## Sanity
 
 - Project ID : `gusdgs88`, dataset : `production`

@@ -17,6 +17,12 @@ const {
   noindex = false,
 } = Astro.props;
 
+// Tant que le site n'est pas basculé sur son domaine définitif, on déploie sur
+// une URL .vercel.app qui ne doit pas être indexée. PUBLIC_NOINDEX=true force le
+// noindex sur toutes les pages ; il suffit de retirer la variable d'environnement
+// sur Vercel le jour de la bascule DNS (cf. CLAUDE.md).
+const forceNoindex = import.meta.env.PUBLIC_NOINDEX === 'true';
+
 const siteUrl = 'https://www.consultation-dieteticienne.com';
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = new URL(image, siteUrl).href;
@@ -80,7 +86,7 @@ const article = type === 'article' && publishedAt
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+<meta name="robots" content={noindex || forceNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
 <meta name="theme-color" content="#8A9E9E" />
 
 <!-- Open Graph -->
